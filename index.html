@@ -113,8 +113,13 @@ thead th{background:var(--g2);font-weight:600}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;background:var(--card);transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--g);transform:translateY(-2px)}
-.card .ph{aspect-ratio:16/9;min-height:0;flex:none;overflow:hidden;background:var(--g2);position:relative}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .ph{aspect-ratio:4/3;min-height:0;flex:none;overflow:hidden;background:var(--g2);position:relative}
+.card .ph .bg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(14px) brightness(.75);transform:scale(1.05)}
+.card .ph .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s ease}
+.card .ph .fg.out{opacity:0}
+.card .ph .dots{position:absolute;left:8px;bottom:10px;display:flex;gap:4px}
+.card .ph .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}
+.card .ph .dots i.on{background:#fff}
 .card .ph .ph0{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--g2),var(--g3))}
 .card .ph .ph0 img{position:static;width:34%;height:auto;opacity:.55;border-radius:50%}
 .card .ph em{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px}
@@ -246,6 +251,7 @@ const head=h=>{$('#head').innerHTML=h};
 const sOf=id=>D.sec.find(s=>s.id===id), pOf=c=>D.prog.find(p=>p.cod===c);
 const metas=c=>D.ind.filter(i=>i.pcod===c);
 const cnt=i=>{const c={l:0,h:0,a:0,f:0};i.act.forEach(a=>{c[(CL[a.clase]||CL['Sin clasificar'])[0]]++;a.fotos.forEach(f=>c.f+=f.img.length)});return c};
+const pics=i=>{const o=[];for(const k of['Logro','Homologado','Acción relacionada','Sin clasificar'])for(const a of i.act)if(a.clase===k)for(const f of a.fotos)for(const im of f.img)if(!o.includes(im))o.push(im);return o};
 const thumb=i=>{for(const k of['Logro','Homologado','Acción relacionada'])for(const a of i.act)if(a.clase===k)for(const f of a.fotos)if(f.img.length)return f.img[0];return null};
 const pass=x=>MODE==='fin'||!FILT||nivel(x.a26)===FILT;
 function home(){
@@ -275,11 +281,11 @@ function prog(c){
  const yrs=['2024','2025','2026 (a sep.)'].map((y,k)=>`<div class="yr"><h4>${y}</h4><div><span>Avance físico del año</span><b>${pct(inc[k])}</b></div><div class="mini"><span data-w="${inc[k]*4}" style="background:var(--g)"></span></div><div><span>Avance financiero</span><b>${pct(finYr(p.fin,k))}</b></div><div class="mini"><span data-w="${finYr(p.fin,k)||0}" style="background:${sc(finYr(p.fin,k))}"></span></div><div><span>Comprometido</span><b>${mil(p.fin.comp[k])}</b></div></div>`).join('');
  const mm=metas(c);
  const f={todas:()=>true,l:i=>cnt(i).l,h:i=>cnt(i).h,a:i=>!cnt(i).l&&!cnt(i).h,fotos:i=>cnt(i).f};
- const draw=()=>{$('#mc').innerHTML=mm.filter(f[MF]).map(card).join('')||'<p class="empty">No hay metas con este filtro.</p>';document.querySelectorAll('#mf .chip').forEach(b=>b.classList.toggle('on',b.dataset.mf===MF))};
+ const draw=()=>{$('#mc').innerHTML=mm.filter(f[MF]).map(card).join('')||'<p class="empty">No hay metas con este filtro.</p>';document.querySelectorAll('#mf .chip').forEach(b=>b.classList.toggle('on',b.dataset.mf===MF));watchCards()};
  $('#main').innerHTML=`<h2>Avance por año</h2><div class="years">${yrs}</div><p class="lead">El avance físico del año es lo que sumó ese año al acumulado del programa (la barra llena equivale al 25 %, lo esperado en un año); el financiero es lo comprometido frente a lo programado.</p><div class="sec"><div class="bar-head"><h2>Metas con actividades (${mm.length} de ${p.nt})</h2><div class="chips" id="mf"><button class="chip" data-mf="todas">Todas</button><button class="chip" data-mf="l">Con logros</button><button class="chip" data-mf="h">Con homologados</button><button class="chip" data-mf="a">Solo acciones relacionadas</button><button class="chip" data-mf="fotos">Con fotos</button></div></div><div class="cards" id="mc"></div></div><div class="sec"><h2>Recursos del programa por vigencia</h2>${finTable(p.fin)}</div>`;
  $('#mf').onclick=ev=>{const b=ev.target.closest('[data-mf]');if(b){MF=b.dataset.mf;draw()}};draw();
 }
-function card(i){const c=cnt(i),t=thumb(i);return `<a class="card" href="#i-${i.n}"><div class="ph">${t?`<img loading="lazy" src="${esc(t)}" alt="">`:'<span class="ph0"><img src="icon-192.png" alt=""></span>'}${c.f?`<em>${c.f} fotos</em>`:''}</div><div class="b"><div class="c">Meta N.º ${i.n} · ${esc(i.cod)}</div><div class="n">${esc(i.nombre)}</div><div class="tags">${c.l?`<span class="tag l">${c.l} logro${c.l>1?'s':''}</span>`:''}${c.h?`<span class="tag h">${c.h} homologado${c.h>1?'s':''}</span>`:''}${c.a?`<span class="tag a">${c.a} acción${c.a>1?'es':''} relacionada${c.a>1?'s':''}</span>`:''}</div></div></a>`}
+function card(i){const c=cnt(i),t=thumb(i);return `<a class="card" href="#i-${i.n}"><div class="ph" data-pics="${esc(JSON.stringify(pics(i).slice(0,6)))}">${t?`<img class="bg" loading="lazy" src="${esc(t)}" alt=""><img class="fg" loading="lazy" src="${esc(t)}" alt="">${pics(i).length>1?`<span class="dots">${pics(i).slice(0,6).map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}`:'<span class="ph0"><img src="icon-192.png" alt=""></span>'}${c.f?`<em>${c.f} fotos</em>`:''}</div><div class="b"><div class="c">Meta N.º ${i.n} · ${esc(i.cod)}</div><div class="n">${esc(i.nombre)}</div><div class="tags">${c.l?`<span class="tag l">${c.l} logro${c.l>1?'s':''}</span>`:''}${c.h?`<span class="tag h">${c.h} homologado${c.h>1?'s':''}</span>`:''}${c.a?`<span class="tag a">${c.a} acción${c.a>1?'es':''} relacionada${c.a>1?'s':''}</span>`:''}</div></div></a>`}
 let LBI=[];
 function ind(n){
  const i=D.ind.find(x=>x.n==n);if(!i)return home();const p=pOf(i.pcod),s=sOf(i.sec);
@@ -343,7 +349,7 @@ function explorar(){
    if(F.fotos&&!c.f)return false;
    if(t&&!(i.nombre+' '+i.cod+' '+i.producto+' '+i.act.map(a=>a.textos.join(' ')).join(' ')).toLowerCase().includes(t))return false;return true});
   $('#fc').innerHTML=`<b>${r.length}</b> de ${D.ind.length} metas con actividades`;
-  $('#fres').innerHTML=r.slice(0,120).map(card).join('')+(r.length>120?`<p class="count">Se muestran 120. Ajuste los filtros para ver otras.</p>`:'')||'<p class="empty">Ninguna meta cumple estos filtros.</p>'}
+  $('#fres').innerHTML=r.slice(0,120).map(card).join('')+(r.length>120?`<p class="count">Se muestran 120. Ajuste los filtros para ver otras.</p>`:'')||'<p class="empty">Ninguna meta cumple estos filtros.</p>';watchCards()}
  draw();
 }
 /* Menú lateral con la estructura del Plan (como el menú de YouTube) */
@@ -359,9 +365,14 @@ let TH='';try{TH=localStorage.getItem('pdm-tema')||''}catch(e){}
 const applyTheme=()=>{if(TH)document.documentElement.dataset.theme=TH;else delete document.documentElement.dataset.theme};applyTheme();
 $('#tbtn').onclick=()=>{const dark=TH?TH==='dark':matchMedia('(prefers-color-scheme: dark)').matches;TH=dark?'light':'dark';try{localStorage.setItem('pdm-tema',TH)}catch(e){};applyTheme()};
 addEventListener('scroll',()=>$('.sticky').classList.toggle('shadow',scrollY>10),{passive:true});
+
+/* Carrusel automático de fotos en las tarjetas */
+const VIS=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target):VIS.delete(e.target)),{threshold:.4});
+function watchCards(){VIS.clear();io.disconnect();document.querySelectorAll('.card .ph[data-pics]').forEach(ph=>{try{if(JSON.parse(ph.dataset.pics).length>1){ph.dataset.k=0;io.observe(ph)}}catch(e){}})}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;[...VIS].forEach((ph,n)=>{if(!ph.isConnected||ph.matches(':hover'))return;setTimeout(()=>{const L=JSON.parse(ph.dataset.pics),k=(+ph.dataset.k+1)%L.length,fg=ph.querySelector('.fg'),bg=ph.querySelector('.bg');const im=new Image();im.onload=()=>{fg.classList.add('out');setTimeout(()=>{fg.src=bg.src=L[k];fg.classList.remove('out');ph.dataset.k=k;ph.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))},600)};im.src=L[k]},n*180)})},4000);
 function route(){closeLB();const h=decodeURIComponent(location.hash.slice(1))||'inicio',k=h.slice(0,2),v=h.slice(2);
  closeSide();if(h==='metodo')metodo();else if(h==='metas')explorar();else if(k==='e-')est(v);else if(k==='s-')sec(v);else if(k==='p-')prog(v);else if(k==='i-')ind(v);else home();
- scrollTo(0,0);grow();count();const pt=$('#port');if(pt)pt.onclick=()=>{LBI=[{src:'portada.jpg',url:'',fecha:'Plan de Desarrollo "San Pedro Grande y Sostenible" 2024-2027'}];openLB(0)};const ty=$('#ty');if(ty)typeLoop(ty,D.sec.map(x=>x.nombre+': '+pct(x.a26)))}
+ scrollTo(0,0);grow();count();watchCards();const pt=$('#port');if(pt)pt.onclick=()=>{LBI=[{src:'portada.jpg',url:'',fecha:'Plan de Desarrollo "San Pedro Grande y Sostenible" 2024-2027'}];openLB(0)};const ty=$('#ty');if(ty)typeLoop(ty,D.sec.map(x=>x.nombre+': '+pct(x.a26)))}
 document.addEventListener('click',ev=>{const m=ev.target.closest('[data-m]');if(m){MODE=m.dataset.m;try{localStorage.setItem('pdm-mode',MODE)}catch(e){};FILT=null;route()}const f=ev.target.closest('[data-f]');if(f){FILT=FILT===f.dataset.f?null:f.dataset.f;const y=scrollY;route();scrollTo(0,y)}});
 const q=$('#q'),drop=$('#drop');
 q.oninput=()=>{const v=q.value.trim().toLowerCase();if(v.length<2){drop.hidden=true;return}
