@@ -37,11 +37,13 @@ button{font:inherit;cursor:pointer}
 .top a{color:var(--bandink)}
 .nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
 .nav .brand{font-family:Outfit,Inter,sans-serif;font-size:17px;font-weight:600;text-decoration:none}
-.inst{display:flex;align-items:center;gap:8px;margin-right:auto;margin-left:10px;padding-left:14px;border-left:1px solid rgba(255,255,255,.25);text-decoration:none}
-.inst img{height:38px;width:auto;display:block}.inst .se{border-radius:50%;background:#fff}
-.inst b{display:block;font-size:13px;line-height:1.2}.inst small{display:block;font-size:11.5px;opacity:.85;line-height:1.2}
-@media(max-width:1150px){.inst span{display:none}}
-@media(max-width:700px){.inst{margin-left:4px;padding-left:8px}.inst img{height:30px}}
+.nav{max-width:none}
+.inst{display:flex;align-items:center;gap:10px;margin:0 auto;padding:0 14px;text-decoration:none}
+.inst img{height:46px;width:auto;display:block}.inst .se{border-radius:50%;background:#fff}
+.inst b{display:block;font:600 16px/1.2 Outfit,Inter,sans-serif}.inst small{display:block;font-size:12px;opacity:.85;line-height:1.2}
+.sbox{max-width:300px}
+@media(max-width:1100px){.inst span{display:none}}
+@media(max-width:700px){.inst{padding:0 6px}.inst img{height:34px}}
 .sbox{position:relative;flex:1 1 220px;max-width:340px}
 .sbox input{width:100%;font:15px Inter,sans-serif;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:var(--bandink)}
 .sbox input::placeholder{color:rgba(242,248,238,.7)}
@@ -231,7 +233,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </style>
 </head>
 <body>
-<div class="sticky"><div class="nav wrap"><button class="ib" id="mbtn" aria-label="Abrir menú" aria-expanded="false">☰ <span>Menú</span></button><a class="brand" href="#inicio">Plan de Desarrollo 2024-2027</a><a class="inst" href="https://www.sanpedrodeuraba-antioquia.gov.co" target="_blank" rel="noopener" title="Alcaldía Municipal de San Pedro de Urabá"><img class="co" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Coat_of_arms_of_Colombia.svg/250px-Coat_of_arms_of_Colombia.svg.png" alt="Escudo de la República de Colombia"><img class="se" src="icon-192.png" alt="Sello de la Alcaldía Municipal de San Pedro de Urabá"><span><b>Alcaldía Municipal de San Pedro de Urabá</b><small>Secretaría de Planeación e Infraestructura</small></span></a>
+<div class="sticky"><div class="nav"><button class="ib" id="mbtn" aria-label="Abrir menú" aria-expanded="false">☰ <span>Menú</span></button><a class="brand" href="#inicio">Plan de Desarrollo 2024-2027</a><a class="inst" href="https://www.sanpedrodeuraba-antioquia.gov.co" target="_blank" rel="noopener" title="Alcaldía Municipal de San Pedro de Urabá"><img class="co" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Coat_of_arms_of_Colombia.svg/250px-Coat_of_arms_of_Colombia.svg.png" alt="Escudo de la República de Colombia"><img class="se" src="icon-192.png" alt="Sello de la Alcaldía Municipal de San Pedro de Urabá"><span><b>Alcaldía Municipal de San Pedro de Urabá</b><small>Antioquia · Colombia</small></span></a>
     <div class="sbox"><input id="q" type="search" placeholder="Buscar meta, programa o sector" autocomplete="off" aria-label="Buscar"><div class="drop" id="drop" hidden></div></div>
     <a href="#metas">Explorar metas</a><a href="#metodo">Cómo leer</a><button class="ib" id="tbtn" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button></div></div>
 <header class="band top"><div class="wrap">
