@@ -7,7 +7,8 @@
 <meta name="claude:search" content="Sitio de seguimiento al Plan de Desarrollo Municipal 2024-2027 de San Pedro de Urabá. Navega del plan a líneas estratégicas, sectores, programas y metas, con avance físico y financiero en cada nivel, y para cada meta las actividades realizadas con fotos de evidencia. Tablero verde y blanco con barras animadas, filtros, buscador y visor de fotos, similar a un informe de rendición de cuentas.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2d4a1c">
+<meta name="theme-color" content="#0d3f6e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14532d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +23,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1610);--y24:light-dark(#b8dccd,#2c6a5e);--y25:light-dark(#6fb37a,#4f9d5a);--y26:light-dark(#2e6b24,#a6e27c);--card:light-dark(#ffffff,#18261b);--ink:light-dark(#13241a,#e6efe7);--mute:light-dark(#4f6455,#9db3a2);
 --g:light-dark(#375623,#7fbf5e);--g2:light-dark(#e2efda,#1c2b1f);--g3:light-dark(#c7dfb8,#2b4330);--line:light-dark(#d5e2cf,#2a3a2d);
---band:#2d4a1c;--bandink:#f2f8ee;--fin:light-dark(#1f5f8b,#6cb6e8);
+--b1:light-dark(#0d3f6e,#14532d);--b2:light-dark(#145a8a,#0f4a4f);--b3:light-dark(#1f7a3a,#0c2d55);--band:var(--b1);--grad:linear-gradient(110deg,var(--b1) 0%,var(--b2) 45%,var(--b3) 100%);--bandink:#f2f8ee;--fin:light-dark(#1f5f8b,#6cb6e8);
 --c1:#f4b083;--c2:#ffe599;--c3:#c6e0b4;--c4:#92d050}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -35,7 +36,7 @@ a,summary,.chip,.tile,.card,.row,.lk,.cs>button,.cs li,.seg button{cursor:pointe
 [data-lb],.gal button,.portada,.lb img{cursor:zoom-in}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top{background:var(--band);color:var(--bandink);padding-top:4px}
+.top{background:var(--grad);color:var(--bandink);padding-top:4px}
 .top a{color:var(--bandink)}
 .nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
 .nav .brand{font-family:Outfit,Inter,sans-serif;font-size:17px;font-weight:600;text-decoration:none}
@@ -167,7 +168,7 @@ thead th{background:var(--g2);font-weight:600}
 .lb figcaption a{color:#bfe3a8}
 .lb .ctl{display:flex;justify-content:space-between;align-items:center;color:#fff}
 .lb .ctl button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;min-width:44px;min-height:44px;padding:0 16px;font-size:16px}
-.foot{background:var(--band);color:var(--bandink);margin-top:20px}
+.foot{background:var(--grad);color:var(--bandink);margin-top:20px}
 .foot .fh{display:flex;gap:14px;align-items:center;margin-bottom:18px}
 .foot .fh img{width:64px;height:64px;border-radius:50%;background:#fff}
 .foot .fh b{display:block;font:600 19px Outfit,Inter,sans-serif}
@@ -183,7 +184,7 @@ thead th{background:var(--g2);font-weight:600}
 .foot .src{font-size:12px;opacity:.75;margin:18px 0 0;text-align:justify}
 
 
-.sticky{position:sticky;top:0;z-index:30;background:var(--band);color:var(--bandink);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.sticky{position:sticky;top:0;z-index:30;background:var(--grad);color:var(--bandink);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:31}
 .sticky a{color:var(--bandink)}
 .sticky.shadow{box-shadow:0 4px 18px rgba(0,0,0,.25)}
@@ -202,7 +203,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .side details details summary{font-weight:500}
 .side .pr{margin-left:18px}
 .typedline{font-family:Outfit,Inter,sans-serif;font-size:clamp(18px,2vw,22px);margin-top:12px;min-height:1.6em}
-.typed{color:#c9f0b0;font-weight:600}
+.typed{color:#d7f5c2;font-weight:600}
 .cursor{display:inline-block;width:2px;height:1.05em;background:currentColor;margin-left:2px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 14px}
