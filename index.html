@@ -23,7 +23,7 @@
 --bg:light-dark(#ffffff,#0e1610);--y24:light-dark(#b8dccd,#2c6a5e);--y25:light-dark(#6fb37a,#4f9d5a);--y26:light-dark(#2e6b24,#a6e27c);--card:light-dark(#ffffff,#18261b);--ink:light-dark(#13241a,#e6efe7);--mute:light-dark(#4f6455,#9db3a2);
 --g:light-dark(#375623,#7fbf5e);--g2:light-dark(#e2efda,#1c2b1f);--g3:light-dark(#c7dfb8,#2b4330);--line:light-dark(#d5e2cf,#2a3a2d);
 --band:#2d4a1c;--bandink:#f2f8ee;--fin:light-dark(#1f5f8b,#6cb6e8);
---c1:light-dark(#d62f2f,#f06a5f);--c2:light-dark(#f2b705,#f7cd3f);--c4:light-dark(#2e9e44,#5fd07a)}
+--c1:#f4b083;--c2:#ffe599;--c3:#c6e0b4;--c4:#92d050}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -71,9 +71,9 @@ h2{font-size:26px;margin-bottom:6px}
 .row:hover{background:var(--g2)}
 .row .t{font-weight:600}
 .row .s{font-size:13px;color:var(--mute);margin-top:2px}
-.bar{position:relative;height:24px;background:var(--g2);border-radius:5px;overflow:hidden}
+.bar{position:relative;height:24px;background:light-dark(#ebedeb,#262f29);border-radius:5px;overflow:hidden}
 .bar span{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.bar .y24,.bar .y25{border-right:3px solid var(--bg)}
+.bar .y24,.bar .y25{border-right:2px solid rgba(0,0,0,.35)}
 .bar .tick{position:absolute;top:0;bottom:0;width:1px;background:var(--bg);opacity:.75}
 .pct{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
 .pct b{color:var(--ink);font-size:15px;white-space:nowrap}
@@ -86,13 +86,13 @@ h2{font-size:26px;margin-bottom:6px}
 @media(max-width:600px){.pct3 b{display:block;font-size:15px}.pct3 span{font-size:12px}}
 .pct3 b{color:var(--ink);font-size:14px}
 .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
-.lvl.Amarillo,.tile.Amarillo{color:#2b2100}
+.lvl,.tile{color:#1d2a10!important}
 .onband .pct3,.onband .pct3 b{color:var(--bandink)}
 .lvl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
 .money{font-size:14px;display:grid;grid-template-columns:auto auto;gap:2px 10px;justify-content:start}
 .money span{color:var(--mute)}.money b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:10px 0 30px}
-.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:12px;border-radius:10px;color:#fff;text-decoration:none;transition:transform .15s,opacity .2s}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:12px;border-radius:10px;color:#1d2a10;text-decoration:none;transition:transform .15s,opacity .2s}
 .tile:hover{transform:translateY(-2px)}
 .tile .v{font-family:Outfit,Inter,sans-serif;font-size:28px;font-weight:600}
 .tile .n{font-size:13px;line-height:1.25}
@@ -222,9 +222,9 @@ const pct=v=>v==null||isNaN(v)?'–':v.toLocaleString('es-CO',{minimumFractionDi
 const mil=v=>'$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:0})+' M';
 const bil=v=>v>=1e9?'$'+(v/1e9).toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil M':mil(v);
 const sum=a=>(a||[]).reduce((x,y)=>x+y,0);
-const LV={'Rojo':'--c1','Amarillo':'--c2','Verde':'--c4'};const RG={'Rojo':'menos de 30 %','Amarillo':'30 % a 79,9 %','Verde':'80 % o más'};
-const nivel=v=>v>=80?'Verde':v>=30?'Amarillo':'Rojo';
-const lvl=n=>`<span class="lvl ${n}" style="background:var(${LV[n]})" title="Semáforo de la matriz: ${RG[n]}">${esc(n)}</span>`;
+const LV={'Crítico':'--c1','Medio':'--c2','Satisfactorio':'--c3','Sobresaliente':'--c4'};const RG={'Crítico':'0 % – 39 %','Medio':'40 % – 59 %','Satisfactorio':'60 % – 79 %','Sobresaliente':'80 % – 100 %'};
+const nivel=v=>v>=80?'Sobresaliente':v>=60?'Satisfactorio':v>=40?'Medio':'Crítico';
+const lvl=n=>`<span class="lvl ${n}" style="background:var(${LV[n]})" title="Nivel de desempeño: ${RG[n]}">${esc(n)}</span>`;
 const val=x=>MODE==='fin'?finPct(x.fin):x.a26;
 const sc=v=>`var(${LV[nivel(v||0)]})`;
 const CL={'Logro':['l','Logros',''],'Homologado':['h','Homologados',''],'Acción relacionada':['a','Acciones relacionadas',''],'Sin clasificar':['a','Otras actividades','']};
@@ -233,8 +233,8 @@ try{MODE=localStorage.getItem('pdm-mode')||'fis'}catch(e){}
 const finPct=f=>sum(f.pf)?sum(f.comp)/sum(f.pf)*100:null;
 const finYr=(f,y)=>f.pf[y]?f.comp[y]/f.pf[y]*100:null;
 function bar(x){
- if(MODE==='fin'){const p=finPct(x.fin);return `<div class="bar"><span data-w="${Math.min(p||0,100)}" style="background:${sc(p)}"></span>${[30,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct3 two"><span><i class="sw" style="background:${sc(p)}"></i>Comprometido <b>${bil(sum(x.fin.comp))}</b> de ${bil(sum(x.fin.pf))}</span><span>Avance financiero <b>${pct(p)}</b></span></div>`}
- const n=nivel(x.a26);return `<div class="bar"><span data-w="${x.a26}" style="background:${sc(x.a26)}"></span><span class="y25" data-w="${x.a25}" style="background:${sc(x.a25)}"></span><span class="y24" data-w="${x.a24}" style="background:${sc(x.a24)}"></span>${[30,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct3"><span><i class="sw o24" style="background:${sc(x.a24)}"></i>2024 <b>${pct(x.a24)}</b></span><span><i class="sw o25" style="background:${sc(x.a25)}"></i>2025 <b>${pct(x.a25)}</b></span><span><i class="sw" style="background:${sc(x.a26)}"></i>Sep-2026 <b>${pct(x.a26)}</b></span></div>`}
+ if(MODE==='fin'){const p=finPct(x.fin);return `<div class="bar"><span data-w="${Math.min(p||0,100)}" style="background:${sc(p)}"></span>${[40,60,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct3 two"><span><i class="sw" style="background:${sc(p)}"></i>Comprometido <b>${bil(sum(x.fin.comp))}</b> de ${bil(sum(x.fin.pf))}</span><span>Avance financiero <b>${pct(p)}</b></span></div>`}
+ const n=nivel(x.a26);return `<div class="bar"><span data-w="${x.a26}" style="background:${sc(x.a26)}"></span><span class="y25" data-w="${x.a25}" style="background:${sc(x.a25)}"></span><span class="y24" data-w="${x.a24}" style="background:${sc(x.a24)}"></span>${[40,60,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct3"><span><i class="sw o24" style="background:${sc(x.a24)}"></i>2024 <b>${pct(x.a24)}</b></span><span><i class="sw o25" style="background:${sc(x.a25)}"></i>2025 <b>${pct(x.a25)}</b></span><span><i class="sw" style="background:${sc(x.a26)}"></i>Sep-2026 <b>${pct(x.a26)}</b></span></div>`}
 const money=f=>`<div class="money"><span>Presupuesto</span><b>${bil(sum(f.pf))}</b><span>Comprometido</span><b>${bil(sum(f.comp))}</b><span>Obligado</span><b>${bil(sum(f.ob))}</b></div>`;
 const toggle=()=>`<div class="seg ${MODE==='fin'?'fin':''}" role="group" aria-label="Tipo de avance"><button data-m="fis" class="${MODE==='fis'?'on':''}">Avance físico</button><button data-m="fin" class="${MODE==='fin'?'on':''}">Avance financiero</button></div>`;
 const scale=()=>MODE==='fin'?`<p class="lead" style="margin:0">Avance financiero: recursos comprometidos frente al presupuesto programado 2024-2026, como lo calcula la matriz.</p>`:`<div class="chips">${Object.keys(LV).map(k=>`<button class="chip ${FILT===k?'on':''}" data-f="${k}"><i style="background:var(${LV[k]})"></i>${k}: ${RG[k]}</button>`).join('')}</div>`;
@@ -257,20 +257,20 @@ function home(){
 }
 function est(id){
  const e=D.est.find(x=>x.id===id);if(!e)return home();
- head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Plan</a> › Línea estratégica</div><h1>${esc(e.nombre)}</h1><p>${e.sectores.length} sectores. Avance físico ${pct(e.a26)} (semáforo ${nivel(e.a26).toLowerCase()}) y avance financiero ${pct(finPct(e.fin))}.</p></div><div class="kpis">${kpi(e.a26,'p','Avance físico')}${kpi(finPct(e.fin),'p','Avance financiero')}${kpi(sum(e.fin.comp),'b','Comprometido')}${kpi(sum(e.fin.ob),'b','Obligado')}</div></div>`);
+ head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Plan</a> › Línea estratégica</div><h1>${esc(e.nombre)}</h1><p>${e.sectores.length} sectores. Avance físico ${pct(e.a26)} (nivel ${nivel(e.a26).toLowerCase()}) y avance financiero ${pct(finPct(e.fin))}.</p></div><div class="kpis">${kpi(e.a26,'p','Avance físico')}${kpi(finPct(e.fin),'p','Avance financiero')}${kpi(sum(e.fin.comp),'b','Comprometido')}${kpi(sum(e.fin.ob),'b','Obligado')}</div></div>`);
  const ss=D.sec.filter(s=>e.sectores.includes(s.id)&&pass(s));
  $('#main').innerHTML=`<div class="bar-head"><h2>Sectores</h2>${toggle()}</div>${scale()}<div class="rows" style="margin-top:10px">${ss.map(s=>`<a class="row" href="#s-${s.id}"><div><div class="t">${esc(s.nombre)}</div><div class="s">${s.progs.length} programas · ${s.nt} metas · ${lvl(nivel(val(s)))}</div></div><div>${bar(s)}</div>${money(s.fin)}</a>`).join('')||'<p class="empty">Ningún sector con ese nivel.</p>'}</div><div class="sec"><h2>Recursos de la línea por vigencia</h2>${finTable(e.fin)}</div>`;
 }
 function sec(id){
  const s=sOf(id);if(!s)return home();const e=D.est.find(x=>x.sectores.includes(id));
- head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Plan</a> › <a href="#e-${e.id}">${esc(e.nombre)}</a> › Sector</div><h1>${esc(s.nombre)}</h1><p>${s.progs.length} programas. Avance físico ${pct(s.a26)} (semáforo ${nivel(s.a26).toLowerCase()}) y avance financiero ${pct(finPct(s.fin))}.</p></div><div class="kpis">${kpi(s.a26,'p','Avance físico')}${kpi(finPct(s.fin),'p','Avance financiero')}${kpi(sum(s.fin.comp),'b','Comprometido')}${kpi(sum(s.fin.ob),'b','Obligado')}</div></div>`);
+ head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Plan</a> › <a href="#e-${e.id}">${esc(e.nombre)}</a> › Sector</div><h1>${esc(s.nombre)}</h1><p>${s.progs.length} programas. Avance físico ${pct(s.a26)} (nivel ${nivel(s.a26).toLowerCase()}) y avance financiero ${pct(finPct(s.fin))}.</p></div><div class="kpis">${kpi(s.a26,'p','Avance físico')}${kpi(finPct(s.fin),'p','Avance financiero')}${kpi(sum(s.fin.comp),'b','Comprometido')}${kpi(sum(s.fin.ob),'b','Obligado')}</div></div>`);
  const ps=s.progs.map(pOf).filter(pass);
  $('#main').innerHTML=`<div class="bar-head"><h2>Programas</h2>${toggle()}</div>${scale()}<div class="rows" style="margin-top:10px">${ps.map(p=>`<a class="row" href="#p-${p.cod}"><div><div class="t">${esc(p.nombre)}</div><div class="s">Código ${esc(p.cod)} · ${p.nt} metas (${metas(p.cod).length} con actividades) · ${lvl(nivel(val(p)))}</div></div><div>${bar(p)}</div>${money(p.fin)}</a>`).join('')||'<p class="empty">Ningún programa con ese nivel.</p>'}</div><div class="sec"><h2>Recursos del sector por vigencia</h2>${finTable(s.fin)}</div>`;
 }
 let MF='todas';
 function prog(c){
  const p=pOf(c);if(!p)return home();const s=sOf(p.sec),e=D.est.find(x=>x.sectores.includes(p.sec));
- head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Plan</a> › <a href="#e-${e.id}">${esc(e.nombre.replace(/\.\s.*$/,''))}</a> › <a href="#s-${s.id}">${esc(s.nombre)}</a> › Programa</div><h1>${esc(p.nombre)}</h1><p>Programa ${esc(p.cod)}. Avance físico ${pct(p.a26)} (semáforo ${nivel(p.a26).toLowerCase()}) y avance financiero ${pct(finPct(p.fin))}.</p></div><div class="kpis">${kpi(p.a26,'p','Avance físico')}${kpi(finPct(p.fin),'p','Avance financiero')}${kpi(sum(p.fin.comp),'b','Comprometido')}${kpi(sum(p.fin.ob),'b','Obligado')}</div></div>`);
+ head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Plan</a> › <a href="#e-${e.id}">${esc(e.nombre.replace(/\.\s.*$/,''))}</a> › <a href="#s-${s.id}">${esc(s.nombre)}</a> › Programa</div><h1>${esc(p.nombre)}</h1><p>Programa ${esc(p.cod)}. Avance físico ${pct(p.a26)} (nivel ${nivel(p.a26).toLowerCase()}) y avance financiero ${pct(finPct(p.fin))}.</p></div><div class="kpis">${kpi(p.a26,'p','Avance físico')}${kpi(finPct(p.fin),'p','Avance financiero')}${kpi(sum(p.fin.comp),'b','Comprometido')}${kpi(sum(p.fin.ob),'b','Obligado')}</div></div>`);
  const inc=p.inc;
  const yrs=['2024','2025','2026 (a sep.)'].map((y,k)=>`<div class="yr"><h4>${y}</h4><div><span>Avance físico del año</span><b>${pct(inc[k])}</b></div><div class="mini"><span data-w="${inc[k]*4}" style="background:var(--g)"></span></div><div><span>Avance financiero</span><b>${pct(finYr(p.fin,k))}</b></div><div class="mini"><span data-w="${finYr(p.fin,k)||0}" style="background:${sc(finYr(p.fin,k))}"></span></div><div><span>Comprometido</span><b>${mil(p.fin.comp[k])}</b></div></div>`).join('');
  const mm=metas(c);
@@ -305,7 +305,7 @@ function openLB(k){const lb=$('#lb');lb.innerHTML=`<div class="ctl"><span id="lb
 function closeLB(){$('#lb').hidden=true;$('#lb').innerHTML='';document.onkeydown=null}
 function metodo(){
  head(`<h1 style="margin-top:18px;font-size:36px">Cómo leer este sitio</h1>`);
- $('#main').innerHTML=`<div style="max-width:72ch"><p>El sitio sigue la estructura de la matriz de seguimiento: <b>Plan → líneas estratégicas → sectores → programas → metas</b>, con corte al ${esc(D.corte)}.</p><p><b>Avance físico.</b> Promedio del avance acumulado de las metas de cada nivel. Los colores son los del semáforo de la matriz de seguimiento: <b>rojo</b> menos de 30 %, <b>amarillo</b> de 30 % a 79,9 % y <b>verde</b> 80 % o más. En las barras, cada tramo toma el color del avance acumulado en ese año (2024, 2025 y septiembre de 2026).</p><p><b>Avance financiero.</b> Recursos comprometidos frente al presupuesto programado, como lo calcula la matriz (Avance programación vs. apropiación). También se muestran obligaciones y pagos.</p><p><b>Metas.</b> Los avances de todos los niveles se calculan con las ${D.total.nt} metas del Plan. Para facilitar la consulta, el sitio solo muestra las metas que tienen actividades registradas en el informe de cumplimiento, sin porcentaje. Cada actividad se marca como <span class="tag l">Logro</span>, <span class="tag h">Homologado</span> o <span class="tag a">Acción relacionada</span>.</p><p>Las fotos provienen de las publicaciones de la página oficial de Facebook de la Alcaldía. Haga clic en una foto para verla en grande y pasar a las siguientes; desde ahí puede abrir la publicación original.</p></div>`;
+ $('#main').innerHTML=`<div style="max-width:72ch"><p>El sitio sigue la estructura de la matriz de seguimiento: <b>Plan → líneas estratégicas → sectores → programas → metas</b>, con corte al ${esc(D.corte)}.</p><p><b>Avance físico.</b> Promedio del avance acumulado de las metas de cada nivel. Los colores corresponden al nivel de desempeño de la eficacia cuatrienal: <b>Sobresaliente</b> 80 % – 100 %, <b>Satisfactorio</b> 60 % – 79 %, <b>Medio</b> 40 % – 59 % y <b>Crítico</b> 0 % – 39 %. En las barras, cada tramo toma el color del avance acumulado en ese año (2024, 2025 y septiembre de 2026).</p><p><b>Avance financiero.</b> Recursos comprometidos frente al presupuesto programado, como lo calcula la matriz (Avance programación vs. apropiación). También se muestran obligaciones y pagos.</p><p><b>Metas.</b> Los avances de todos los niveles se calculan con las ${D.total.nt} metas del Plan. Para facilitar la consulta, el sitio solo muestra las metas que tienen actividades registradas en el informe de cumplimiento, sin porcentaje. Cada actividad se marca como <span class="tag l">Logro</span>, <span class="tag h">Homologado</span> o <span class="tag a">Acción relacionada</span>.</p><p>Las fotos provienen de las publicaciones de la página oficial de Facebook de la Alcaldía. Haga clic en una foto para verla en grande y pasar a las siguientes; desde ahí puede abrir la publicación original.</p></div>`;
 }
 
 /* Efecto de escritura (inspirado en Typed.js) */
