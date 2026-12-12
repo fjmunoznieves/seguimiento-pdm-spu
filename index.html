@@ -78,6 +78,16 @@ h2{font-size:26px;margin-bottom:6px}
 .pct{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
 .pct b{color:var(--ink);font-size:15px;white-space:nowrap}
 .onband .bar{background:rgba(255,255,255,.15)}.onband .pct,.onband .pct b{color:var(--bandink)}
+.pct3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);margin-top:5px}
+.pct3.two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.pct3 span{white-space:nowrap}
+.pct3 span:last-child{text-align:right}
+.pct3:not(.two) span:nth-child(2){text-align:center}
+@media(max-width:600px){.pct3 b{display:block;font-size:15px}.pct3 span{font-size:12px}}
+.pct3 b{color:var(--ink);font-size:14px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sw.y24{background:var(--g3)}.sw.y25{background:color-mix(in srgb,var(--g) 50%,var(--g3))}
+.onband .pct3,.onband .pct3 b{color:var(--bandink)}
 .lvl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
 .money{font-size:14px;display:grid;grid-template-columns:auto auto;gap:2px 10px;justify-content:start}
 .money span{color:var(--mute)}.money b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -221,8 +231,8 @@ try{MODE=localStorage.getItem('pdm-mode')||'fis'}catch(e){}
 const finPct=f=>sum(f.pf)?sum(f.comp)/sum(f.pf)*100:null;
 const finYr=(f,y)=>f.pf[y]?f.comp[y]/f.pf[y]*100:null;
 function bar(x){
- if(MODE==='fin'){const p=finPct(x.fin);return `<div class="bar"><span data-w="${Math.min(p||0,100)}" style="background:var(--fin)"></span>${[25,50,75].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct"><span>Comprometido ${bil(sum(x.fin.comp))} de ${bil(sum(x.fin.pf))}</span><b>${pct(p)}</b></div>`}
- const n=nivel(x.a26);return `<div class="bar"><span data-w="${x.a26}" style="background:var(${LV[n]})"></span><span class="y25" data-w="${x.a25}"></span><span class="y24" data-w="${x.a24}"></span>${[40,60,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct"><span>2024: ${pct(x.a24)} · 2025: ${pct(x.a25)}</span><span>A sep-2026 <b>${pct(x.a26)}</b></span></div>`}
+ if(MODE==='fin'){const p=finPct(x.fin);return `<div class="bar"><span data-w="${Math.min(p||0,100)}" style="background:var(--fin)"></span>${[25,50,75].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct3 two"><span><i class="sw" style="background:var(--fin)"></i>Comprometido <b>${bil(sum(x.fin.comp))}</b> de ${bil(sum(x.fin.pf))}</span><span>Avance financiero <b>${pct(p)}</b></span></div>`}
+ const n=nivel(x.a26);return `<div class="bar"><span data-w="${x.a26}" style="background:var(${LV[n]})"></span><span class="y25" data-w="${x.a25}"></span><span class="y24" data-w="${x.a24}"></span>${[40,60,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct3"><span><i class="sw y24"></i>2024 <b>${pct(x.a24)}</b></span><span><i class="sw y25"></i>2025 <b>${pct(x.a25)}</b></span><span><i class="sw" style="background:var(${LV[n]})"></i>Sep-2026 <b>${pct(x.a26)}</b></span></div>`}
 const money=f=>`<div class="money"><span>Presupuesto</span><b>${bil(sum(f.pf))}</b><span>Comprometido</span><b>${bil(sum(f.comp))}</b><span>Obligado</span><b>${bil(sum(f.ob))}</b></div>`;
 const toggle=()=>`<div class="seg ${MODE==='fin'?'fin':''}" role="group" aria-label="Tipo de avance"><button data-m="fis" class="${MODE==='fis'?'on':''}">Avance físico</button><button data-m="fin" class="${MODE==='fin'?'on':''}">Avance financiero</button></div>`;
 const scale=()=>MODE==='fin'?`<p class="lead" style="margin:0">Avance financiero: recursos comprometidos frente al presupuesto programado 2024-2026, como lo calcula la matriz.</p>`:`<div class="chips">${Object.keys(LV).map(k=>`<button class="chip ${FILT===k?'on':''}" data-f="${k}"><i style="background:var(${LV[k]})"></i>${k}</button>`).join('')}</div>`;
