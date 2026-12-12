@@ -87,6 +87,10 @@ h2{font-size:26px;margin-bottom:6px}
 .r4>:nth-child(1){grid-area:t}.r4>:nth-child(2){grid-area:b}.r4>:nth-child(3){grid-area:m}.r4>:nth-child(4){grid-area:f}
 .row.r4{grid-template-areas:"t b m f"}
 @media(max-width:1150px){.row.r4{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 120px;grid-template-areas:"t b f" "m m f";row-gap:8px}.r4 .money{grid-template-columns:repeat(3,auto auto);gap:2px 8px}}
+.ph .fg{transition:opacity 1.2s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)!important;transform:scale(1)}
+.ph .fg.in{opacity:0;transform:scale(1.08)}
+.ph .fg.gone{opacity:0;transform:scale(.97)}
+.ph .bg{transition:none}
 .row:hover{background:var(--g2)}
 .row .t{font-weight:600}
 .row .s{font-size:13px;color:var(--mute);margin-top:2px}
@@ -413,7 +417,10 @@ addEventListener('scroll',()=>$('.sticky').classList.toggle('shadow',scrollY>10)
 /* Carrusel automático de fotos en las tarjetas */
 const VIS=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target):VIS.delete(e.target)),{threshold:.4});
 function watchCards(){VIS.clear();io.disconnect();document.querySelectorAll('.ph[data-pics]').forEach(ph=>{try{if(JSON.parse(ph.dataset.pics).length>1){ph.dataset.k=0;io.observe(ph)}}catch(e){}})}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;[...VIS].forEach((ph,n)=>{if(!ph.isConnected||ph.matches(':hover'))return;setTimeout(()=>{const L=JSON.parse(ph.dataset.pics),k=(+ph.dataset.k+1)%L.length,fg=ph.querySelector('.fg'),bg=ph.querySelector('.bg');const im=new Image();im.onload=()=>{fg.classList.add('out');setTimeout(()=>{fg.src=bg.src=L[k];fg.classList.remove('out');ph.dataset.k=k;ph.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))},600)};im.src=L[k]},n*180)})},4000);
+let RR=0;
+function swapPic(ph){const L=JSON.parse(ph.dataset.pics),k=(+ph.dataset.k+1)%L.length,old=ph.querySelector('.fg:last-of-type'),bg=ph.querySelector('.bg');const im=new Image();im.className='fg in';im.alt='';
+ im.onload=()=>{ph.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.classList.remove('in');if(old)old.classList.add('gone')}));setTimeout(()=>{ph.querySelectorAll('.fg.gone').forEach(x=>x.remove());bg.src=L[k]},1300);ph.dataset.k=k;ph.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))};im.src=L[k]}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;const v=[...VIS].filter(ph=>ph.isConnected&&!ph.matches(':hover'));if(!v.length)return;v.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);swapPic(v[RR++%v.length])},1000);
 function route(){closeLB();const h=decodeURIComponent(location.hash.slice(1))||'inicio',k=h.slice(0,2),v=h.slice(2);
  closeSide();if(h==='metodo')metodo();else if(h==='metas')explorar();else if(k==='e-')est(v);else if(k==='s-')sec(v);else if(k==='p-')prog(v);else if(k==='i-')ind(v);else home();
  scrollTo(0,0);grow();count();watchCards();const pt=$('#port');if(pt)pt.onclick=()=>{LBI=[{src:'portada.jpg',url:'',fecha:'Plan de Desarrollo "San Pedro Grande y Sostenible" 2024-2027'}];openLB(0)};const ty=$('#ty');if(ty)typeLoop(ty,D.sec.map(x=>x.nombre+': '+pct(x.a26)))}
