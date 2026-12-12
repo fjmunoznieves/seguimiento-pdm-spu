@@ -1,7 +1,7 @@
 # Seguimiento al Plan de Desarrollo 2024-2027 – San Pedro de Urabá (versión preliminar)
 
 Sitio estático (HTML + JavaScript) que presenta el seguimiento al Plan de Desarrollo Municipal
-«San Pedro de Urabá Grande y Sostenible 2024-2027», con corte al 30 de septiembre de 2026:
+"San Pedro de Urabá Grande y Sostenible 2024-2027", con corte al 30 de septiembre de 2026:
 
 - Avance y finanzas por línea estratégica.
 - Avance y finanzas por sector.

@@ -6,6 +6,10 @@
 <title>Seguimiento PDM San Pedro</title>
 <meta name="claude:search" content="Sitio de seguimiento al Plan de Desarrollo Municipal 2024-2027 de San Pedro de Urabá. Navega del plan a líneas estratégicas, sectores, programas y metas, con avance físico y financiero en cada nivel, y para cada meta las actividades realizadas con fotos de evidencia. Tablero verde y blanco con barras animadas, filtros, buscador y visor de fotos, similar a un informe de rendición de cuentas.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2d4a1c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +33,7 @@ a{color:var(--g)}
 button{font:inherit;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.top{background:var(--band);color:var(--bandink);padding-top:4px}
 .top a{color:var(--bandink)}
 .nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
 .nav .brand{font-family:Outfit,Inter,sans-serif;font-size:17px;font-weight:600;margin-right:auto;text-decoration:none}
@@ -133,22 +137,62 @@ thead th{background:var(--g2);font-weight:600}
 .lb .ctl{display:flex;justify-content:space-between;align-items:center;color:#fff}
 .lb .ctl button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;min-width:44px;min-height:44px;padding:0 16px;font-size:16px}
 footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+
+.sticky{position:sticky;top:0;z-index:30;background:var(--band);color:var(--bandink);padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:31}
+.sticky a{color:var(--bandink)}
+.sticky.shadow{box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.ib{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:var(--bandink);border-radius:8px;min-height:38px;padding:0 12px;font-size:15px}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
+.side{position:fixed;top:0;bottom:0;left:0;width:min(360px,88vw);background:var(--bg);color:var(--ink);z-index:41;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 24px calc(env(safe-area-inset-left,0px) + 16px);box-shadow:4px 0 24px rgba(0,0,0,.25);animation:slin .25s ease}
+@keyframes slin{from{transform:translateX(-100%)}to{transform:none}}
+.side h3{font-size:18px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.side h3 button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:36px;padding:0 10px}
+.side a{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
+.side a:hover,.side a.cur{background:var(--g2)}
+.side a b{font-weight:600;color:var(--mute);font-size:12px;white-space:nowrap}
+.side details{margin:2px 0}
+.side summary{cursor:pointer;padding:6px 8px;border-radius:6px;font-weight:600;font-size:14px;list-style-position:outside}
+.side details details{margin-left:12px}
+.side details details summary{font-weight:500}
+.side .pr{margin-left:18px}
+.typedline{font-family:Outfit,Inter,sans-serif;font-size:clamp(18px,2vw,22px);margin-top:12px;min-height:1.6em}
+.typed{color:#c9f0b0;font-weight:600}
+.cursor{display:inline-block;width:2px;height:1.05em;background:currentColor;margin-left:2px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 14px}
+.cs{position:relative}
+.cs>button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 34px 8px 12px;min-height:52px;position:relative}
+.cs>button small{display:block;font-size:12px;color:var(--mute)}
+.cs>button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs>button::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.cs.open>button{border-color:var(--g)}.cs.open>button::after{transform:translateY(-30%) rotate(-135deg)}
+.cs ul{position:absolute;z-index:15;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.18);max-height:300px;overflow:auto}
+.cs li{padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px}
+.cs li:hover,.cs li.on{background:var(--g2)}
+.ftext{font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:52px;background:var(--bg);color:var(--ink);width:100%}
+.count{font-size:14px;color:var(--mute);margin-bottom:10px}
+.count b{color:var(--ink)}
+@media(max-width:900px){.nav>a:not(.brand){display:none}}
+@media(max-width:700px){.ib span{display:none}.sbox{order:5;flex-basis:100%;max-width:none}.nav .brand{font-size:16px}}
+.ib svg{display:block}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.years{grid-template-columns:1fr}.pager a{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
-  <div class="nav"><a class="brand" href="#inicio">Plan de Desarrollo 2024-2027</a>
+<div class="sticky"><div class="nav wrap"><button class="ib" id="mbtn" aria-label="Abrir menú" aria-expanded="false">☰ <span>Menú</span></button><a class="brand" href="#inicio">Plan de Desarrollo 2024-2027</a>
     <div class="sbox"><input id="q" type="search" placeholder="Buscar meta, programa o sector" autocomplete="off" aria-label="Buscar"><div class="drop" id="drop" hidden></div></div>
-    <a href="#metodo">Cómo leer</a></div>
+    <a href="#metas">Explorar metas</a><a href="#metodo">Cómo leer</a><button class="ib" id="tbtn" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button></div></div>
+<header class="band top"><div class="wrap">
   <div class="warn"><strong>Versión preliminar.</strong> La información está en revisión por parte de los secretarios y líderes de proceso, con base en los hallazgos presentados. Puede cambiar.</div>
   <div id="head"><p style="margin-top:18px">Cargando datos…</p></div>
 </div></header>
 <main class="band"><div class="wrap" id="main"></div></main>
 <footer class="band"><div class="wrap">Alcaldía Municipal de San Pedro de Urabá · Secretaría de Planeación e Infraestructura. Avance físico y financiero: matriz de seguimiento del Plan de Desarrollo (Anexo 002 – B), corte 30 de septiembre de 2026. Actividades y evidencias: Informe de cumplimiento del Plan y publicaciones de la página oficial de Facebook de la Alcaldía.</div></footer>
 <div class="lb" id="lb" hidden></div>
+<div class="veil" id="veil" hidden></div><nav class="side" id="side" aria-label="Estructura del Plan" hidden></nav>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -183,7 +227,7 @@ const thumb=i=>{for(const k of['Logro','Homologado','Acción relacionada'])for(c
 const pass=x=>MODE==='fin'||!FILT||nivel(x.a26)===FILT;
 function home(){
  const t=D.total,F=t.fin,nm=D.ind.length,fotos=D.ind.reduce((s,i)=>s+cnt(i).f,0);
- head(`<div class="hero"><div><h1>El Plan de Desarrollo avanza al ${pct(t.a26)} a septiembre de 2026</h1><p>«San Pedro de Urabá Grande y Sostenible 2024-2027»: 4 líneas estratégicas, 14 sectores, ${D.prog.length} programas y ${t.nt} metas. Los avances se calculan con las ${t.nt} metas; en este sitio se muestran las ${nm} que tienen actividades registradas, con ${fotos.toLocaleString('es-CO')} fotos de evidencia.</p></div><div class="kpis">${kpi(t.a26,'p','Avance físico acumulado')}${kpi(finPct(F),'p','Avance financiero 2024-2026')}${kpi(sum(F.comp),'b','Comprometido 2024-2026')}${kpi(sum(F.ob),'b','Obligado 2024-2026')}</div></div>`);
+ head(`<div class="hero"><div><h1>El Plan de Desarrollo avanza al ${pct(t.a26)} a septiembre de 2026</h1><p>"San Pedro de Urabá Grande y Sostenible 2024-2027": 4 líneas estratégicas, 14 sectores, ${D.prog.length} programas y ${t.nt} metas. Los avances se calculan con las ${t.nt} metas; en este sitio se muestran las ${nm} que tienen actividades registradas, con ${fotos.toLocaleString('es-CO')} fotos de evidencia.</p><div class="typedline">Avance de <span class="typed" id="ty"></span><span class="cursor"></span></div></div><div class="kpis">${kpi(t.a26,'p','Avance físico acumulado')}${kpi(finPct(F),'p','Avance financiero 2024-2026')}${kpi(sum(F.comp),'b','Comprometido 2024-2026')}${kpi(sum(F.ob),'b','Obligado 2024-2026')}</div></div>`);
  $('#main').innerHTML=`<div class="bar-head"><h2>Líneas estratégicas</h2>${toggle()}</div><p class="lead">Haga clic en una línea para ver sus sectores. Cambie entre avance físico y financiero con el selector.</p>
  <div class="rows">${D.est.map(e=>`<a class="row" href="#e-${e.id}"><div><div class="t">${esc(e.nombre)}</div><div class="s">${e.sectores.length} sector${e.sectores.length>1?'es':''} · ${lvl(nivel(e.a26))}</div></div><div>${bar(e)}</div>${money(e.fin)}</a>`).join('')}</div>
  <div class="sec"><div class="bar-head"><h2>Mapa del Plan por sector</h2>${scale()}</div><div class="tiles">${D.sec.map(s=>{const v=MODE==='fin'?finPct(s.fin):s.a26,c=MODE==='fin'?'--fin':LV[nivel(s.a26)];return `<a class="tile ${pass(s)?'':'dim'}" href="#s-${s.id}" style="background:var(${c})"><span class="v">${pct(v)}</span><span class="n">${esc(s.nombre)}</span></a>`}).join('')}</div></div>`;
@@ -240,15 +284,68 @@ function metodo(){
  head(`<h1 style="margin-top:18px;font-size:36px">Cómo leer este sitio</h1>`);
  $('#main').innerHTML=`<div style="max-width:72ch"><p>El sitio sigue la estructura de la matriz de seguimiento: <b>Plan → líneas estratégicas → sectores → programas → metas</b>, con corte al ${esc(D.corte)}.</p><p><b>Avance físico.</b> Promedio del avance acumulado de las metas de cada nivel. Escala: Crítico 0–39 %, Medio 40–59 %, Satisfactorio 60–79 %, Sobresaliente 80–100 %. En las barras, los tonos claros muestran el avance a 2024 y 2025.</p><p><b>Avance financiero.</b> Recursos comprometidos frente al presupuesto programado, como lo calcula la matriz (Avance programación vs. apropiación). También se muestran obligaciones y pagos.</p><p><b>Metas.</b> Los avances de todos los niveles se calculan con las ${D.total.nt} metas del Plan. Para facilitar la consulta, el sitio solo muestra las metas que tienen actividades registradas en el informe de cumplimiento, sin porcentaje. Cada actividad se marca como <span class="tag l">Logro</span>, <span class="tag h">Homologado</span> o <span class="tag a">Acción relacionada</span>.</p><p>Las fotos provienen de las publicaciones de la página oficial de Facebook de la Alcaldía. Haga clic en una foto para verla en grande y pasar a las siguientes; desde ahí puede abrir la publicación original.</p></div>`;
 }
+
+/* Efecto de escritura (inspirado en Typed.js) */
+let TY=0;
+function typeLoop(el,list){const id=++TY;let i=0,j=0,del=false;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(red){el.textContent=list[0];return}
+ const tick=()=>{if(id!==TY||!el.isConnected)return;const w=list[i];j+=del?-1:1;el.textContent=w.slice(0,j);
+  let t=del?35:70;if(!del&&j===w.length){del=true;t=1600}else if(del&&j===0){del=false;i=(i+1)%list.length;t=300}setTimeout(tick,t)};tick()}
+/* Selectbox personalizado */
+function cselect(id,label,opts,val,onch){return {html:`<div class="cs" id="${id}"><button type="button" aria-haspopup="listbox"><small>${esc(label)}</small><span>${esc((opts.find(o=>o[0]===val)||opts[0])[1])}</span></button><ul role="listbox" hidden>${opts.map(o=>`<li role="option" data-v="${esc(o[0])}" class="${o[0]===val?'on':''}">${esc(o[1])}</li>`).join('')}</ul></div>`,bind(){const r=$('#'+id),b=r.querySelector('button'),u=r.querySelector('ul');b.onclick=e=>{e.stopPropagation();const o=u.hidden;document.querySelectorAll('.cs').forEach(x=>{x.classList.remove('open');x.querySelector('ul').hidden=true});u.hidden=!o;r.classList.toggle('open',o)};u.onclick=e=>{const li=e.target.closest('li');if(!li)return;u.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));b.querySelector('span').textContent=li.textContent;u.hidden=true;r.classList.remove('open');onch(li.dataset.v)}}}}
+document.addEventListener('click',e=>{if(!e.target.closest('.cs'))document.querySelectorAll('.cs').forEach(x=>{x.classList.remove('open');x.querySelector('ul').hidden=true})});
+/* Buscador de metas con filtros (como el buscador de autos) */
+let F={est:'',sec:'',resp:'',tipo:'',fotos:'',txt:''};
+try{Object.assign(F,JSON.parse(localStorage.getItem('pdm-filtros')||'{}'))}catch(e){}
+function explorar(){
+ head(`<div class="hero" style="margin-top:14px"><div><div class="crumbs"><a href="#inicio">Plan</a> › Explorar metas</div><h1>Explorar metas</h1><p>Combine filtros para encontrar metas por línea, sector, responsable o tipo de evidencia.</p></div></div>`);
+ const resp=[...new Set(D.ind.map(i=>i.responsable).flatMap(r=>r.split(/;\s*/)))].filter(Boolean).sort();
+ const secs=D.sec.filter(s=>!F.est||D.est.find(e=>e.id===F.est).sectores.includes(s.id));
+ const sels=[cselect('f-est','Línea estratégica',[['','Todas'],...D.est.map(e=>[e.id,e.nombre])],F.est,v=>{F.est=v;F.sec='';save();explorar()}),
+  cselect('f-sec','Sector',[['','Todos'],...secs.map(s=>[s.id,s.nombre])],F.sec,v=>{F.sec=v;save();draw()}),
+  cselect('f-resp','Responsable',[['','Todos'],...resp.map(r=>[r,r])],F.resp,v=>{F.resp=v;save();draw()}),
+  cselect('f-tipo','Tipo de evidencia',[['','Todas'],['l','Con logros'],['h','Con homologados'],['a','Solo acciones relacionadas']],F.tipo,v=>{F.tipo=v;save();draw()}),
+  cselect('f-fot','Fotos',[['','Con o sin fotos'],['si','Solo con fotos']],F.fotos,v=>{F.fotos=v;save();draw()})];
+ $('#main').innerHTML=`<div class="filters">${sels.map(x=>x.html).join('')}<input class="ftext" id="ftx" type="search" placeholder="Palabra o código" value="${esc(F.txt)}"></div><div class="bar-head"><div class="count" id="fc"></div><button class="chip" id="fclr">Limpiar filtros</button></div><div class="cards" id="fres"></div>`;
+ sels.forEach(x=>x.bind());
+ $('#ftx').oninput=e=>{F.txt=e.target.value;save();draw()};
+ $('#fclr').onclick=()=>{F={est:'',sec:'',resp:'',tipo:'',fotos:'',txt:''};save();explorar()};
+ function save(){try{localStorage.setItem('pdm-filtros',JSON.stringify(F))}catch(e){}}
+ function draw(){const t=F.txt.trim().toLowerCase();
+  const r=D.ind.filter(i=>{const c=cnt(i);
+   if(F.est&&!D.est.find(e=>e.id===F.est).sectores.includes(i.sec))return false;
+   if(F.sec&&i.sec!==F.sec)return false;
+   if(F.resp&&!i.responsable.includes(F.resp))return false;
+   if(F.tipo==='l'&&!c.l||F.tipo==='h'&&!c.h||F.tipo==='a'&&(c.l||c.h))return false;
+   if(F.fotos&&!c.f)return false;
+   if(t&&!(i.nombre+' '+i.cod+' '+i.producto+' '+i.act.map(a=>a.textos.join(' ')).join(' ')).toLowerCase().includes(t))return false;return true});
+  $('#fc').innerHTML=`<b>${r.length}</b> de ${D.ind.length} metas con actividades`;
+  $('#fres').innerHTML=r.slice(0,120).map(card).join('')+(r.length>120?`<p class="count">Se muestran 120. Ajuste los filtros para ver otras.</p>`:'')||'<p class="empty">Ninguna meta cumple estos filtros.</p>'}
+ draw();
+}
+/* Menú lateral con la estructura del Plan (como el menú de YouTube) */
+function buildSide(){const h=location.hash.slice(1);
+ $('#side').innerHTML=`<h3>Estructura del Plan <button id="sclose" aria-label="Cerrar menú">✕</button></h3><a href="#inicio">Plan de Desarrollo <b>${pct(D.total.a26)}</b></a><a href="#metas">Explorar metas</a><a href="#metodo">Cómo leer</a>${D.est.map(e=>`<details ${h==='e-'+e.id||e.sectores.some(x=>h==='s-'+x||D.sec.find(s=>s.id===x).progs.some(c=>h==='p-'+c))?'open':''}><summary>${esc(e.nombre)}</summary><a href="#e-${e.id}">Ver línea <b>${pct(e.a26)}</b></a>${e.sectores.map(sid=>{const s=sOf(sid);return `<details ${h==='s-'+sid||s.progs.some(c=>h==='p-'+c)?'open':''}><summary>${esc(s.nombre)}</summary><a href="#s-${sid}" class="${h==='s-'+sid?'cur':''}">Ver sector <b>${pct(s.a26)}</b></a>${s.progs.map(c=>{const p=pOf(c);return `<a class="pr ${h==='p-'+c?'cur':''}" href="#p-${c}">${esc(p.nombre)} <b>${pct(p.a26)}</b></a>`}).join('')}</details>`}).join('')}</details>`).join('')}`;
+ $('#sclose').onclick=closeSide}
+function openSide(){buildSide();$('#side').hidden=false;$('#veil').hidden=false;$('#mbtn').setAttribute('aria-expanded','true')}
+function closeSide(){$('#side').hidden=true;$('#veil').hidden=true;$('#mbtn').setAttribute('aria-expanded','false')}
+$('#mbtn').onclick=()=>$('#side').hidden?openSide():closeSide();$('#veil').onclick=closeSide;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
+/* Modo oscuro con LocalStorage */
+let TH='';try{TH=localStorage.getItem('pdm-tema')||''}catch(e){}
+const applyTheme=()=>{if(TH)document.documentElement.dataset.theme=TH;else delete document.documentElement.dataset.theme};applyTheme();
+$('#tbtn').onclick=()=>{const dark=TH?TH==='dark':matchMedia('(prefers-color-scheme: dark)').matches;TH=dark?'light':'dark';try{localStorage.setItem('pdm-tema',TH)}catch(e){};applyTheme()};
+addEventListener('scroll',()=>$('.sticky').classList.toggle('shadow',scrollY>10),{passive:true});
 function route(){closeLB();const h=decodeURIComponent(location.hash.slice(1))||'inicio',k=h.slice(0,2),v=h.slice(2);
- if(h==='metodo')metodo();else if(k==='e-')est(v);else if(k==='s-')sec(v);else if(k==='p-')prog(v);else if(k==='i-')ind(v);else home();
- scrollTo(0,0);grow();count()}
+ closeSide();if(h==='metodo')metodo();else if(h==='metas')explorar();else if(k==='e-')est(v);else if(k==='s-')sec(v);else if(k==='p-')prog(v);else if(k==='i-')ind(v);else home();
+ scrollTo(0,0);grow();count();const ty=$('#ty');if(ty)typeLoop(ty,D.sec.map(x=>x.nombre+': '+pct(x.a26)))}
 document.addEventListener('click',ev=>{const m=ev.target.closest('[data-m]');if(m){MODE=m.dataset.m;try{localStorage.setItem('pdm-mode',MODE)}catch(e){};FILT=null;route()}const f=ev.target.closest('[data-f]');if(f){FILT=FILT===f.dataset.f?null:f.dataset.f;const y=scrollY;route();scrollTo(0,y)}});
 const q=$('#q'),drop=$('#drop');
 q.oninput=()=>{const v=q.value.trim().toLowerCase();if(v.length<2){drop.hidden=true;return}
  const r=[...D.sec.filter(s=>s.nombre.toLowerCase().includes(v)).map(s=>`<a href="#s-${s.id}">${esc(s.nombre)} <small>· sector</small></a>`),...D.prog.filter(p=>(p.nombre+' '+p.cod).toLowerCase().includes(v)).map(p=>`<a href="#p-${p.cod}">${esc(p.nombre)} <small>· programa ${esc(p.cod)}</small></a>`),...D.ind.filter(i=>(i.nombre+' '+i.cod+' '+i.responsable).toLowerCase().includes(v)).map(i=>`<a href="#i-${i.n}">${esc(i.nombre)} <small>· meta ${i.n}</small></a>`)].slice(0,40);
  drop.innerHTML=r.join('')||'<a>Sin resultados</a>';drop.hidden=false};
 drop.onclick=()=>{drop.hidden=true;q.value=''};document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))drop.hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;route();addEventListener('hashchange',route)}).catch(e=>{console.error(e);head('<p>No se pudieron cargar los datos. Recargue la página.</p>')});
 }
 </script>
