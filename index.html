@@ -176,6 +176,12 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(max-width:900px){.nav>a:not(.brand){display:none}}
 @media(max-width:700px){.ib span{display:none}.sbox{order:5;flex-basis:100%;max-width:none}.nav .brand{font-size:16px}}
 .ib svg{display:block}
+.portada{display:block;border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-1.5deg);transition:transform .3s}
+.portada:hover{transform:rotate(0) scale(1.02)}
+.portada img{display:block;width:100%;height:auto}
+.hero.home{grid-template-columns:minmax(0,230px) minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+@media(max-width:1100px){.hero.home{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.hero.home .kpis{grid-column:1/-1}}
+@media(max-width:600px){.hero.home{grid-template-columns:1fr}.hero.home .portada{width:min(220px,62vw);margin:0 auto;transform:none}}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.years{grid-template-columns:1fr}.pager a{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -227,7 +233,7 @@ const thumb=i=>{for(const k of['Logro','Homologado','Acción relacionada'])for(c
 const pass=x=>MODE==='fin'||!FILT||nivel(x.a26)===FILT;
 function home(){
  const t=D.total,F=t.fin,nm=D.ind.length,fotos=D.ind.reduce((s,i)=>s+cnt(i).f,0);
- head(`<div class="hero"><div><h1>El Plan de Desarrollo avanza al ${pct(t.a26)} a septiembre de 2026</h1><p>"San Pedro de Urabá Grande y Sostenible 2024-2027": 4 líneas estratégicas, 14 sectores, ${D.prog.length} programas y ${t.nt} metas. Los avances se calculan con las ${t.nt} metas; en este sitio se muestran las ${nm} que tienen actividades registradas, con ${fotos.toLocaleString('es-CO')} fotos de evidencia.</p><div class="typedline">Avance de <span class="typed" id="ty"></span><span class="cursor"></span></div></div><div class="kpis">${kpi(t.a26,'p','Avance físico acumulado')}${kpi(finPct(F),'p','Avance financiero 2024-2026')}${kpi(sum(F.comp),'b','Comprometido 2024-2026')}${kpi(sum(F.ob),'b','Obligado 2024-2026')}</div></div>`);
+ head(`<div class="hero home"><button class="portada" id="port" aria-label="Ver portada del Plan de Desarrollo"><img src="portada.jpg" alt="Portada del Plan de Desarrollo San Pedro Grande y Sostenible 2024-2027"></button><div><h1>El Plan de Desarrollo avanza al ${pct(t.a26)} a septiembre de 2026</h1><p>"San Pedro de Urabá Grande y Sostenible 2024-2027": 4 líneas estratégicas, 14 sectores, ${D.prog.length} programas y ${t.nt} metas. Los avances se calculan con las ${t.nt} metas; en este sitio se muestran las ${nm} que tienen actividades registradas, con ${fotos.toLocaleString('es-CO')} fotos de evidencia.</p><div class="typedline">Avance de <span class="typed" id="ty"></span><span class="cursor"></span></div></div><div class="kpis">${kpi(t.a26,'p','Avance físico acumulado')}${kpi(finPct(F),'p','Avance financiero 2024-2026')}${kpi(sum(F.comp),'b','Comprometido 2024-2026')}${kpi(sum(F.ob),'b','Obligado 2024-2026')}</div></div>`);
  $('#main').innerHTML=`<div class="bar-head"><h2>Líneas estratégicas</h2>${toggle()}</div><p class="lead">Haga clic en una línea para ver sus sectores. Cambie entre avance físico y financiero con el selector.</p>
  <div class="rows">${D.est.map(e=>`<a class="row" href="#e-${e.id}"><div><div class="t">${esc(e.nombre)}</div><div class="s">${e.sectores.length} sector${e.sectores.length>1?'es':''} · ${lvl(nivel(e.a26))}</div></div><div>${bar(e)}</div>${money(e.fin)}</a>`).join('')}</div>
  <div class="sec"><div class="bar-head"><h2>Mapa del Plan por sector</h2>${scale()}</div><div class="tiles">${D.sec.map(s=>{const v=MODE==='fin'?finPct(s.fin):s.a26,c=MODE==='fin'?'--fin':LV[nivel(s.a26)];return `<a class="tile ${pass(s)?'':'dim'}" href="#s-${s.id}" style="background:var(${c})"><span class="v">${pct(v)}</span><span class="n">${esc(s.nombre)}</span></a>`}).join('')}</div></div>`;
@@ -273,7 +279,7 @@ function ind(n){
  $('#tb').onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;document.querySelectorAll('#tb .chip').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#acts .act').forEach(a=>a.hidden=t&&a.dataset.k!==t);$('#tn').textContent=t?(CL[t]||[])[2]||'':''};
  $('#acts').onclick=ev=>{const b=ev.target.closest('[data-lb]');if(b)openLB(+b.dataset.lb)};
 }
-function openLB(k){const lb=$('#lb');lb.innerHTML=`<div class="ctl"><span id="lbn"></span><button id="lbx" aria-label="Cerrar">Cerrar ✕</button></div><div class="strip" id="lbs">${LBI.map(im=>`<figure><img src="${esc(im.src)}" alt=""><figcaption>${esc(im.fecha)} · <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver publicación en Facebook</a></figcaption></figure>`).join('')}</div><div class="ctl"><button id="lbp" aria-label="Anterior">←</button><button id="lbnx" aria-label="Siguiente">→</button></div>`;lb.hidden=false;
+function openLB(k){const lb=$('#lb');lb.innerHTML=`<div class="ctl"><span id="lbn"></span><button id="lbx" aria-label="Cerrar">Cerrar ✕</button></div><div class="strip" id="lbs">${LBI.map(im=>`<figure><img src="${esc(im.src)}" alt=""><figcaption>${esc(im.fecha)}${im.url?` · <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver publicación en Facebook</a>`:''}</figcaption></figure>`).join('')}</div><div class="ctl"><button id="lbp" aria-label="Anterior">←</button><button id="lbnx" aria-label="Siguiente">→</button></div>`;lb.hidden=false;
  const st=$('#lbs'),go=j=>{j=Math.max(0,Math.min(LBI.length-1,j));st.children[j].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},cur=()=>Math.round(st.scrollLeft/st.clientWidth);
  const lab=()=>{$('#lbn').textContent=(cur()+1)+' de '+LBI.length};st.onscroll=lab;
  requestAnimationFrame(()=>{st.scrollLeft=k*st.clientWidth;lab()});
@@ -338,7 +344,7 @@ $('#tbtn').onclick=()=>{const dark=TH?TH==='dark':matchMedia('(prefers-color-sch
 addEventListener('scroll',()=>$('.sticky').classList.toggle('shadow',scrollY>10),{passive:true});
 function route(){closeLB();const h=decodeURIComponent(location.hash.slice(1))||'inicio',k=h.slice(0,2),v=h.slice(2);
  closeSide();if(h==='metodo')metodo();else if(h==='metas')explorar();else if(k==='e-')est(v);else if(k==='s-')sec(v);else if(k==='p-')prog(v);else if(k==='i-')ind(v);else home();
- scrollTo(0,0);grow();count();const ty=$('#ty');if(ty)typeLoop(ty,D.sec.map(x=>x.nombre+': '+pct(x.a26)))}
+ scrollTo(0,0);grow();count();const pt=$('#port');if(pt)pt.onclick=()=>{LBI=[{src:'portada.jpg',url:'',fecha:'Plan de Desarrollo "San Pedro Grande y Sostenible" 2024-2027'}];openLB(0)};const ty=$('#ty');if(ty)typeLoop(ty,D.sec.map(x=>x.nombre+': '+pct(x.a26)))}
 document.addEventListener('click',ev=>{const m=ev.target.closest('[data-m]');if(m){MODE=m.dataset.m;try{localStorage.setItem('pdm-mode',MODE)}catch(e){};FILT=null;route()}const f=ev.target.closest('[data-f]');if(f){FILT=FILT===f.dataset.f?null:f.dataset.f;const y=scrollY;route();scrollTo(0,y)}});
 const q=$('#q'),drop=$('#drop');
 q.oninput=()=>{const v=q.value.trim().toLowerCase();if(v.length<2){drop.hidden=true;return}
