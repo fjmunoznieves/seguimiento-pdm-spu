@@ -78,6 +78,12 @@ h2{font-size:26px;margin-bottom:6px}
 .chip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
 .rows{display:grid;gap:2px}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr);gap:18px;align-items:center;padding:14px 12px;border-top:1px solid var(--line);text-decoration:none;color:inherit;border-radius:8px;transition:background .15s}
+.row.r4{grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr) minmax(0,.9fr) 150px}
+.lph{position:relative;align-self:stretch;min-height:70px;border-radius:8px;overflow:hidden;background:var(--g2)}
+.lph .bg{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);object-fit:cover;filter:blur(10px) brightness(.8)}
+.lph .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s ease}
+.lph .fg.out{opacity:0}
+@media(max-width:1150px){.row.r4{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr)}.lph{display:none}}
 .row:hover{background:var(--g2)}
 .row .t{font-weight:600}
 .row .s{font-size:13px;color:var(--mute);margin-top:2px}
@@ -230,7 +236,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .hero.home{grid-template-columns:minmax(0,230px) minmax(0,1.2fr) minmax(0,1fr);align-items:center}
 @media(max-width:1100px){.hero.home{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.hero.home .kpis{grid-column:1/-1}}
 @media(max-width:600px){.hero.home{grid-template-columns:1fr}.hero.home .portada{width:min(220px,62vw);margin:0 auto;transform:none}}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.row,.row.r4{grid-template-columns:1fr;gap:8px}.lph{display:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.years{grid-template-columns:1fr}.pager a{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -281,13 +287,14 @@ const npr=s=>new Set(s.progs.map(c=>pOf(c).p)).size;const prt=n=>n+(n===1?' prog
 const metas=c=>D.ind.filter(i=>i.pcod===c);
 const cnt=i=>{const c={l:0,h:0,a:0,f:0};i.act.forEach(a=>{c[(CL[a.clase]||CL['Sin clasificar'])[0]]++;a.fotos.forEach(f=>c.f+=f.img.length)});return c};
 const pics=i=>{const o=[];for(const k of['Logro','Homologado','Acción relacionada','Sin clasificar'])for(const a of i.act)if(a.clase===k)for(const f of a.fotos)for(const im of f.img)if(!o.includes(im))o.push(im);return o};
+const linePics=e=>{const a=[];D.ind.filter(i=>e.sectores.includes(i.sec)).forEach(i=>{const p=pics(i);if(p.length)a.push(p[Math.floor(Math.random()*p.length)])});for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a.slice(0,12)};
 const thumb=i=>{for(const k of['Logro','Homologado','Acción relacionada'])for(const a of i.act)if(a.clase===k)for(const f of a.fotos)if(f.img.length)return f.img[0];return null};
 const pass=x=>MODE==='fin'||!FILT||nivel(x.a26)===FILT;
 function home(){
  const t=D.total,F=t.fin,nm=D.ind.length,fotos=D.ind.reduce((s,i)=>s+cnt(i).f,0);
  head(`<div class="hero home"><button class="portada" id="port" aria-label="Ver portada del Plan de Desarrollo"><img src="portada.jpg" alt="Portada: Plan de Desarrollo Municipal 2024-2027 San Pedro de Urabá Grande y Sostenible, aprobado"></button><div><h1>El Plan de Desarrollo avanza al ${pct(t.a26)} a septiembre de 2026</h1><p class="plan-sum"><b>San Pedro de Urabá Grande y Sostenible 2024-2027</b><span>4 líneas estratégicas</span><span>14 sectores</span><span>${prt(new Set(D.prog.map(p=>p.p)).size)}</span></p><div class="typedline">Avance de <span class="typed" id="ty"></span><span class="cursor"></span></div></div><div class="kpis">${kpi(t.a26,'p','Avance físico acumulado')}${kpi(finPct(F),'p','Avance financiero 2024-2026')}${kpi(sum(F.comp),'b','Comprometido 2024-2026')}${kpi(sum(F.ob),'b','Obligado 2024-2026')}</div></div>`);
  $('#main').innerHTML=`<div class="bar-head"><h2>Líneas estratégicas</h2>${toggle()}</div><p class="lead">Haga clic en una línea para ver sus sectores. Cambie entre avance físico y financiero con el selector.</p>
- <div class="rows">${D.est.map(e=>`<a class="row" href="#e-${e.id}"><div><div class="t">${esc(e.nombre)}</div><div class="s">${e.sectores.length} sector${e.sectores.length>1?'es':''} · ${lvl(nivel(val(e)))}</div></div><div>${bar(e)}</div>${money(e.fin)}</a>`).join('')}</div>
+ <div class="rows">${D.est.map(e=>{const nm=e.nombre.match(/^(Estrategia\s*\d+)\.?\s*(.*)$/)||[0,e.nombre,''];const L=linePics(e);return `<a class="row r4" href="#e-${e.id}"><div><div class="t">${esc(nm[1])}.<br>${esc(nm[2])}</div><div class="s">${e.sectores.length} sector${e.sectores.length>1?'es':''} · ${lvl(nivel(val(e)))}</div></div><div>${bar(e)}</div>${money(e.fin)}${L.length?`<div class="lph ph" data-pics="${esc(JSON.stringify(L))}"><img class="bg" src="${esc(L[0])}" alt=""><img class="fg" src="${esc(L[0])}" alt=""></div>`:'<div></div>'}</a>`}).join('')}</div>
  <div class="sec"><div class="bar-head"><h2>Mapa del Plan por sector</h2>${scale()}</div><div class="tiles">${D.sec.map(s=>{const v=MODE==='fin'?finPct(s.fin):s.a26,c=LV[nivel(v)];return `<a class="tile ${nivel(v)} ${pass(s)?'':'dim'}" href="#s-${s.id}" style="background:var(${c})"><span class="tc">E${s.est+1}<br>${esc(s.id)} - Código ${esc(s.cod)}</span><span class="v">${pct(v)}</span><span class="n">${esc(s.nombre)}</span><span class="tm">${s.nt} metas · ${prt(npr(s))}</span></a>`}).join('')}</div></div>`;
 }
 function est(id){
@@ -401,7 +408,7 @@ addEventListener('scroll',()=>$('.sticky').classList.toggle('shadow',scrollY>10)
 
 /* Carrusel automático de fotos en las tarjetas */
 const VIS=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target):VIS.delete(e.target)),{threshold:.4});
-function watchCards(){VIS.clear();io.disconnect();document.querySelectorAll('.card .ph[data-pics]').forEach(ph=>{try{if(JSON.parse(ph.dataset.pics).length>1){ph.dataset.k=0;io.observe(ph)}}catch(e){}})}
+function watchCards(){VIS.clear();io.disconnect();document.querySelectorAll('.ph[data-pics]').forEach(ph=>{try{if(JSON.parse(ph.dataset.pics).length>1){ph.dataset.k=0;io.observe(ph)}}catch(e){}})}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;[...VIS].forEach((ph,n)=>{if(!ph.isConnected||ph.matches(':hover'))return;setTimeout(()=>{const L=JSON.parse(ph.dataset.pics),k=(+ph.dataset.k+1)%L.length,fg=ph.querySelector('.fg'),bg=ph.querySelector('.bg');const im=new Image();im.onload=()=>{fg.classList.add('out');setTimeout(()=>{fg.src=bg.src=L[k];fg.classList.remove('out');ph.dataset.k=k;ph.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))},600)};im.src=L[k]},n*180)})},4000);
 function route(){closeLB();const h=decodeURIComponent(location.hash.slice(1))||'inicio',k=h.slice(0,2),v=h.slice(2);
  closeSide();if(h==='metodo')metodo();else if(h==='metas')explorar();else if(k==='e-')est(v);else if(k==='s-')sec(v);else if(k==='p-')prog(v);else if(k==='i-')ind(v);else home();
