@@ -259,7 +259,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>v==null||isNaN(v)?'–':v.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
 const mil=v=>'$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:0})+' M';
-const bil=v=>v>=1e9?'$'+(v/1e9).toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil M':mil(v);
+const bil=v=>v>=1e9?'$'+(v/1e9).toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' Mil M':mil(v);
 const sum=a=>(a||[]).reduce((x,y)=>x+y,0);
 const LV={'Crítico':'--c1','Medio':'--c2','Satisfactorio':'--c3','Sobresaliente':'--c4'};const RG={'Crítico':'0 % – 39 %','Medio':'40 % – 59 %','Satisfactorio':'60 % – 79 %','Sobresaliente':'80 % – 100 %'};
 const nivel=v=>v>=80?'Sobresaliente':v>=60?'Satisfactorio':v>=40?'Medio':'Crítico';
