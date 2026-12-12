@@ -92,10 +92,14 @@ h2{font-size:26px;margin-bottom:6px}
 .money{font-size:14px;display:grid;grid-template-columns:auto auto;gap:2px 10px;justify-content:start}
 .money span{color:var(--mute)}.money b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:10px 0 30px}
-.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:12px;border-radius:10px;color:#1d2a10;text-decoration:none;transition:transform .15s,opacity .2s}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-height:130px;padding:12px;border-radius:10px;color:#1d2a10;text-decoration:none;transition:transform .15s,opacity .2s}
 .tile:hover{transform:translateY(-2px)}
 .tile .v{font-family:Outfit,Inter,sans-serif;font-size:28px;font-weight:600}
 .tile .n{font-size:13px;line-height:1.25}
+.tile .tc{font-size:12px;font-weight:600;opacity:.8}
+.tile .tm{font-size:12px;margin-top:4px;padding-top:4px;border-top:1px solid rgba(0,0,0,.15)}
+.tile.tot{background:var(--band);color:var(--bandink)!important}
+.tile.tot .tm{border-top-color:rgba(255,255,255,.3)}
 .tile.dim{opacity:.18}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -259,7 +263,7 @@ function home(){
  head(`<div class="hero home"><button class="portada" id="port" aria-label="Ver portada del Plan de Desarrollo"><img src="portada.jpg" alt="Portada: Plan de Desarrollo Municipal 2024-2027 San Pedro de Urabá Grande y Sostenible, aprobado"></button><div><h1>El Plan de Desarrollo avanza al ${pct(t.a26)} a septiembre de 2026</h1><p class="plan-sum"><b>San Pedro de Urabá Grande y Sostenible 2024-2027</b><span>4 líneas estratégicas</span><span>14 sectores</span><span>${D.prog.length} programas</span></p><div class="typedline">Avance de <span class="typed" id="ty"></span><span class="cursor"></span></div></div><div class="kpis">${kpi(t.a26,'p','Avance físico acumulado')}${kpi(finPct(F),'p','Avance financiero 2024-2026')}${kpi(sum(F.comp),'b','Comprometido 2024-2026')}${kpi(sum(F.ob),'b','Obligado 2024-2026')}</div></div>`);
  $('#main').innerHTML=`<div class="bar-head"><h2>Líneas estratégicas</h2>${toggle()}</div><p class="lead">Haga clic en una línea para ver sus sectores. Cambie entre avance físico y financiero con el selector.</p>
  <div class="rows">${D.est.map(e=>`<a class="row" href="#e-${e.id}"><div><div class="t">${esc(e.nombre)}</div><div class="s">${e.sectores.length} sector${e.sectores.length>1?'es':''} · ${lvl(nivel(val(e)))}</div></div><div>${bar(e)}</div>${money(e.fin)}</a>`).join('')}</div>
- <div class="sec"><div class="bar-head"><h2>Mapa del Plan por sector</h2>${scale()}</div><div class="tiles">${D.sec.map(s=>{const v=MODE==='fin'?finPct(s.fin):s.a26,c=LV[nivel(v)];return `<a class="tile ${nivel(v)} ${pass(s)?'':'dim'}" href="#s-${s.id}" style="background:var(${c})"><span class="v">${pct(v)}</span><span class="n">${esc(s.nombre)}</span></a>`}).join('')}</div></div>`;
+ <div class="sec"><div class="bar-head"><h2>Mapa del Plan por sector</h2>${scale()}</div><div class="tiles">${D.sec.map(s=>{const v=MODE==='fin'?finPct(s.fin):s.a26,c=LV[nivel(v)];return `<a class="tile ${nivel(v)} ${pass(s)?'':'dim'}" href="#s-${s.id}" style="background:var(${c})"><span class="tc">${esc(s.id)} · Código ${esc(s.cod)}</span><span class="v">${pct(v)}</span><span class="n">${esc(s.nombre)}</span><span class="tm">${s.nt} metas · ${s.progs.length} programas</span></a>`}).join('')}<div class="tile tot"><span class="tc">Total del Plan</span><span class="v">${pct(MODE==='fin'?finPct(D.total.fin):D.total.a26)}</span><span class="n">${D.sec.length} sectores</span><span class="tm">${D.sec.reduce((a,x)=>a+x.nt,0)} metas · ${D.sec.reduce((a,x)=>a+x.progs.length,0)} programas</span></div></div></div>`;
 }
 function est(id){
  const e=D.est.find(x=>x.id===id);if(!e)return home();
