@@ -249,7 +249,7 @@ q.oninput=()=>{const v=q.value.trim().toLowerCase();if(v.length<2){drop.hidden=t
  const r=[...D.sec.filter(s=>s.nombre.toLowerCase().includes(v)).map(s=>`<a href="#s-${s.id}">${esc(s.nombre)} <small>· sector</small></a>`),...D.prog.filter(p=>(p.nombre+' '+p.cod).toLowerCase().includes(v)).map(p=>`<a href="#p-${p.cod}">${esc(p.nombre)} <small>· programa ${esc(p.cod)}</small></a>`),...D.ind.filter(i=>(i.nombre+' '+i.cod+' '+i.responsable).toLowerCase().includes(v)).map(i=>`<a href="#i-${i.n}">${esc(i.nombre)} <small>· meta ${i.n}</small></a>`)].slice(0,40);
  drop.innerHTML=r.join('')||'<a>Sin resultados</a>';drop.hidden=false};
 drop.onclick=()=>{drop.hidden=true;q.value=''};document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))drop.hidden=true});
-fetch('data.json').then(r=>r.json()).then(j=>{D=j;route();addEventListener('hashchange',route)}).catch(()=>head('<p>No se pudieron cargar los datos.</p>'));
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;route();addEventListener('hashchange',route)}).catch(e=>{console.error(e);head('<p>No se pudieron cargar los datos. Recargue la página.</p>')});
 }
 </script>
 </body>
