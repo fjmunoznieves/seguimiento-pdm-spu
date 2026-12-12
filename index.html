@@ -31,6 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
 a{color:var(--g)}
 button{font:inherit;cursor:pointer}
+a,summary,[data-lb],.chip,.tile,.card,.row,.lk,.cs>button,.cs li,.seg button,.portada{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top{background:var(--band);color:var(--bandink);padding-top:4px}
@@ -221,7 +222,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .ib svg{display:block}
 .plan-sum b,.plan-sum span{display:block}
 .plan-sum b{font-size:17px;margin-bottom:4px}
-.portada{display:block;border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-1.5deg);transition:transform .3s}
+.portada{display:block;border:0;padding:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-1.5deg);transition:transform .3s}
 .portada:hover{transform:rotate(0) scale(1.02)}
 .portada img{display:block;width:100%;height:auto}
 .hero.home{grid-template-columns:minmax(0,230px) minmax(0,1.2fr) minmax(0,1fr);align-items:center}
