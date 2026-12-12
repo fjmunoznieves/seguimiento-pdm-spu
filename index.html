@@ -147,8 +147,8 @@ thead th{background:var(--g2);font-weight:600}
 .act{border-left:4px solid var(--g);padding:4px 0 4px 16px;margin:16px 0}
 .act.h{border-color:#d4a017}.act.a{border-color:#9aa0a6}
 .act .k{font-size:12px;font-weight:600;color:var(--mute)}
-.act p{margin:0 0 6px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px;max-width:720px}
+.act p{margin:0 0 6px;text-align:justify;hyphens:auto}
+.gal{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:8px;margin-top:8px}
 .gal button{border:0;padding:0;background:var(--g2);border-radius:8px;overflow:hidden;position:relative;aspect-ratio:4/3}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
 .gal button:hover img{transform:scale(1.04)}
@@ -319,15 +319,19 @@ function ind(n){
  const order=['Logro','Homologado','Acción relacionada','Sin clasificar'].filter(k=>i.act.some(a=>a.clase===k));
  LBI=[];const seen=new Set();
  const acts=i.act.map(a=>{const[c]=CL[a.clase]||CL['Sin clasificar'];const imgs=[];a.fotos.forEach(f=>f.img.forEach(im=>{if(!seen.has(im)){seen.add(im);imgs.push({src:im,url:f.url,fecha:f.fecha})}}));const base=LBI.length;LBI.push(...imgs);
-  const show=imgs.slice(0,3);
-  return `<div class="act ${c}" data-k="${esc(a.clase)}"><div class="k">${esc(a.clase)}</div>${a.textos.map(x=>`<p>${esc(x)}</p>`).join('')}${show.length?`<div class="gal">${show.map((im,k)=>`<button data-lb="${base+k}" aria-label="Ver foto"><img loading="lazy" src="${esc(im.src)}" alt="Evidencia ${esc(im.fecha)}">${k===2&&imgs.length>3?`<span class="more">+${imgs.length-3}</span>`:''}</button>`).join('')}</div>`:''}${a.docs.length||a.otros.length?`<ul class="docs">${a.docs.map(d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.desc||'Documento')}</a></li>`).join('')}${a.otros.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}</div>`}).join('');
+  return `<div class="act ${c}" data-k="${esc(a.clase)}"><div class="k">${esc(a.clase)}</div>${a.textos.map(x=>`<p>${esc(x)}</p>`).join('')}${imgs.length?`<div class="gal" data-base="${base}" data-n="${imgs.length}"></div>`:''}${a.docs.length||a.otros.length?`<ul class="docs">${a.docs.map(d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.desc||'Documento')}</a></li>`).join('')}${a.otros.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}</div>`}).join('');
  const mm=metas(i.pcod),k=mm.indexOf(i),pv=mm[k-1],nx=mm[k+1];
  $('#main').innerHTML=`<div class="ficha"><div><span>Producto</span>${esc(i.producto)}</div><div><span>Meta</span>${esc(i.meta)}</div><div><span>Unidad de medida</span>${esc(i.unidad)}</div><div><span>Responsable</span>${esc(i.responsable)}</div></div>
  <div class="tabs" id="tb"><button class="chip on" data-t="">Todas (${i.act.length})</button>${order.map(o=>`<button class="chip" data-t="${esc(o)}">${CL[o][1]} (${i.act.filter(a=>a.clase===o).length})</button>`).join('')}</div><p class="lead" id="tn"></p><div id="acts">${acts}</div>
  <div class="pager">${pv?`<a href="#i-${pv.n}">← ${esc(pv.nombre)}</a>`:'<span></span>'}${nx?`<a href="#i-${nx.n}">${esc(nx.nombre)} →</a>`:''}</div>`;
  $('#tb').onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;document.querySelectorAll('#tb .chip').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#acts .act').forEach(a=>a.hidden=t&&a.dataset.k!==t);$('#tn').textContent=t?(CL[t]||[])[2]||'':''};
- $('#acts').onclick=ev=>{const b=ev.target.closest('[data-lb]');if(b)openLB(+b.dataset.lb)};
+ $('#acts').onclick=ev=>{const b=ev.target.closest('[data-lb]');if(b)openLB(+b.dataset.lb)};fillGals();
 }
+
+/* Galerías: una fila completa de fotos según el ancho disponible (PC, tableta o celular) */
+function fillGals(){document.querySelectorAll('.gal[data-n]').forEach(g=>{const n=+g.dataset.n,b=+g.dataset.base,w=g.clientWidth||600;const cols=Math.max(2,Math.min(8,Math.floor((w+8)/170)));const rows=w<600?2:1;const show=Math.min(n,cols*rows);g.style.setProperty('--gc',Math.min(cols,Math.max(show,cols)));
+ g.innerHTML=Array.from({length:show},(_,k)=>{const im=LBI[b+k];return `<button data-lb="${b+k}" aria-label="Ver foto"><img loading="lazy" src="${esc(im.src)}" alt="Evidencia ${esc(im.fecha)}">${k===show-1&&n>show?`<span class="more">+${n-show}</span>`:''}</button>`}).join('')})}
+let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(fillGals,150)});
 function openLB(k){const lb=$('#lb');lb.innerHTML=`<div class="ctl"><span id="lbn"></span><button id="lbx" aria-label="Cerrar">Cerrar ✕</button></div><div class="strip" id="lbs">${LBI.map(im=>`<figure><img src="${esc(im.src)}" alt=""><figcaption>${esc(im.fecha)}${im.url?` · <a href="${esc(im.url)}" target="_blank" rel="noopener">Ver publicación en Facebook</a>`:''}</figcaption></figure>`).join('')}</div><div class="ctl"><button id="lbp" aria-label="Anterior">←</button><button id="lbnx" aria-label="Siguiente">→</button></div>`;lb.hidden=false;
  const st=$('#lbs'),go=j=>{j=Math.max(0,Math.min(LBI.length-1,j));st.children[j].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},cur=()=>Math.round(st.scrollLeft/st.clientWidth);
  const lab=()=>{$('#lbn').textContent=(cur()+1)+' de '+LBI.length};st.onscroll=lab;
