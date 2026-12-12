@@ -20,7 +20,7 @@
    TYPE Outfit 600 títulos + Inter texto
    LAYOUT banda verde con hallazgo y cifras; conmutador físico/financiero; filas a todo el ancho; en teléfono se apila */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1610);--ink:light-dark(#13241a,#e6efe7);--mute:light-dark(#4f6455,#9db3a2);
+--bg:light-dark(#ffffff,#0e1610);--card:light-dark(#ffffff,#18261b);--ink:light-dark(#13241a,#e6efe7);--mute:light-dark(#4f6455,#9db3a2);
 --g:light-dark(#375623,#7fbf5e);--g2:light-dark(#e2efda,#1c2b1f);--g3:light-dark(#c7dfb8,#2b4330);--line:light-dark(#d5e2cf,#2a3a2d);
 --band:#2d4a1c;--bandink:#f2f8ee;--fin:light-dark(#1f5f8b,#6cb6e8);
 --c1:light-dark(#b42318,#f97066);--c2:light-dark(#b45309,#f5a524);--c3:light-dark(#3f7d20,#8fd16b);--c4:light-dark(#1d5b2e,#5ee08a)}
@@ -101,14 +101,17 @@ thead th{background:var(--g2);font-weight:600}
 .yr div{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
 .yr div b{color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;background:var(--bg);transition:border-color .15s,transform .15s}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;background:var(--card);transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--g);transform:translateY(-2px)}
-.card .ph{aspect-ratio:16/9;background:var(--g2);display:grid;place-items:center;color:var(--mute);font-size:13px;position:relative}
-.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph{aspect-ratio:16/9;min-height:0;flex:none;overflow:hidden;background:var(--g2);position:relative}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .ph .ph0{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--g2),var(--g3))}
+.card .ph .ph0 img{position:static;width:34%;height:auto;opacity:.55;border-radius:50%}
 .card .ph em{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:12px;padding:2px 8px;border-radius:99px}
-.card .b{padding:12px}
+.card .b{padding:12px;display:flex;flex-direction:column;flex:1}
 .card .c{font-size:12px;color:var(--mute)}
-.card .n{font-weight:600;margin:2px 0 8px;line-height:1.3}
+.card .n{font-weight:600;margin:2px 0 10px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+.card .tags{margin-top:auto}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--g2);white-space:nowrap}
 .tag.l{background:#dcefd2;color:#1d4d12}.tag.h{background:#fdf0c8;color:#6b4a00}.tag.a{background:#e8eaed;color:#3c4043}
@@ -262,7 +265,7 @@ function prog(c){
  $('#main').innerHTML=`<h2>Avance por año</h2><div class="years">${yrs}</div><p class="lead">El avance físico del año es lo que sumó ese año al acumulado del programa (la barra llena equivale al 25 %, lo esperado en un año); el financiero es lo comprometido frente a lo programado.</p><div class="sec"><div class="bar-head"><h2>Metas con actividades (${mm.length} de ${p.nt})</h2><div class="chips" id="mf"><button class="chip" data-mf="todas">Todas</button><button class="chip" data-mf="l">Con logros</button><button class="chip" data-mf="h">Con homologados</button><button class="chip" data-mf="a">Solo acciones relacionadas</button><button class="chip" data-mf="fotos">Con fotos</button></div></div><div class="cards" id="mc"></div></div><div class="sec"><h2>Recursos del programa por vigencia</h2>${finTable(p.fin)}</div>`;
  $('#mf').onclick=ev=>{const b=ev.target.closest('[data-mf]');if(b){MF=b.dataset.mf;draw()}};draw();
 }
-function card(i){const c=cnt(i),t=thumb(i);return `<a class="card" href="#i-${i.n}"><div class="ph">${t?`<img loading="lazy" src="${esc(t)}" alt="">`:''}${c.f?`<em>${c.f} fotos</em>`:''}</div><div class="b"><div class="c">Meta N.º ${i.n} · ${esc(i.cod)}</div><div class="n">${esc(i.nombre)}</div><div class="tags">${c.l?`<span class="tag l">${c.l} logro${c.l>1?'s':''}</span>`:''}${c.h?`<span class="tag h">${c.h} homologado${c.h>1?'s':''}</span>`:''}${c.a?`<span class="tag a">${c.a} acción${c.a>1?'es':''} relacionada${c.a>1?'s':''}</span>`:''}</div></div></a>`}
+function card(i){const c=cnt(i),t=thumb(i);return `<a class="card" href="#i-${i.n}"><div class="ph">${t?`<img loading="lazy" src="${esc(t)}" alt="">`:'<span class="ph0"><img src="icon-192.png" alt=""></span>'}${c.f?`<em>${c.f} fotos</em>`:''}</div><div class="b"><div class="c">Meta N.º ${i.n} · ${esc(i.cod)}</div><div class="n">${esc(i.nombre)}</div><div class="tags">${c.l?`<span class="tag l">${c.l} logro${c.l>1?'s':''}</span>`:''}${c.h?`<span class="tag h">${c.h} homologado${c.h>1?'s':''}</span>`:''}${c.a?`<span class="tag a">${c.a} acción${c.a>1?'es':''} relacionada${c.a>1?'s':''}</span>`:''}</div></div></a>`}
 let LBI=[];
 function ind(n){
  const i=D.ind.find(x=>x.n==n);if(!i)return home();const p=pOf(i.pcod),s=sOf(i.sec);
