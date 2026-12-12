@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seguimiento PDM San Pedro</title>
+<meta name="claude:search" content="Sitio de seguimiento al Plan de Desarrollo Municipal 2024-2027 de San Pedro de Urabá. Muestra el avance y las finanzas por línea estratégica y por sector, y para cada indicador de producto las actividades realizadas con sus evidencias fotográficas y documentales. Tablero verde y blanco con barras de avance y galerías de fotos, similar a un informe de rendición de cuentas.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: informe público de rendición de cuentas
+   IDEA el tablero de un informe de gestión municipal, con el verde institucional de la Alcaldía
+   PICTURE avance por línea estratégica como barras escalonadas 2024 → 2025 → 2026 sobre la escala de desempeño
+   COLOUR blanco, tinta verde-negra, verde institucional #375623 dominante, verde claro #E2EFDA de apoyo, ámbar para lo que importa
+   TYPE Outfit 600 para títulos + Inter para texto
+   LAYOUT banda verde con el hallazgo y cifras; debajo barras de las 4 líneas a todo el ancho; en teléfono se apilan */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1610);--ink:light-dark(#13241a,#e6efe7);--mute:light-dark(#4f6455,#9db3a2);
+--g:light-dark(#375623,#7fbf5e);--g2:light-dark(#e2efda,#1c2b1f);--g3:light-dark(#c7dfb8,#2b4330);--line:light-dark(#d5e2cf,#2a3a2d);
+--band:#2d4a1c;--bandink:#f2f8ee;--amb:light-dark(#b45309,#f5a524);
+--c1:light-dark(#b42318,#f97066);--c2:light-dark(#b45309,#f5a524);--c3:light-dark(#3f7d20,#8fd16b);--c4:light-dark(#1d5b2e,#5ee08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--g)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.top a{color:var(--bandink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;opacity:.95}
+.nav b{font-family:Outfit,Inter,system-ui,sans-serif;font-size:17px;margin-right:auto}
+.warn{background:#fff4d6;color:#5a3b00;border:1px solid #e9c46a;border-radius:8px;padding:10px 14px;font-size:14px;margin-top:14px}
+.warn strong{font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:22px}
+.hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:600}
+.hero p{margin:10px 0 0;opacity:.9;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px}
+.kpi .v{font-family:Outfit,Inter,system-ui,sans-serif;font-size:clamp(20px,2.3vw,28px);font-weight:600;white-space:nowrap}
+.kpi .l{font-size:13px;opacity:.85}
+.crumbs{font-size:14px;margin-bottom:8px;opacity:.9}
+.crumbs a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+h2{font-size:26px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:75ch}
+.scale{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:12px}
+.scale i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:center;padding:14px 12px;border-top:1px solid var(--line);text-decoration:none;color:inherit;border-radius:6px}
+.row:hover{background:var(--g2)}
+.row .t{font-weight:600}
+.row .s{font-size:13px;color:var(--mute)}
+.bar{position:relative;height:26px;background:var(--g2);border-radius:4px;overflow:hidden}
+.bar span{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bar .y24{background:var(--g3)}.bar .y25{background:color-mix(in srgb,var(--g) 55%,var(--g3))}
+.bar .tick{position:absolute;top:0;bottom:0;width:1px;background:var(--bg);opacity:.7}
+.pct{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.pct b{color:var(--ink);font-size:15px}
+.onband .bar{background:rgba(255,255,255,.15)}
+.onband .pct,.onband .pct b{color:var(--bandink)}
+.lvl{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.money{font-size:14px;display:grid;grid-template-columns:auto auto;gap:2px 10px;justify-content:start}
+.money span{color:var(--mute)}.money b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--g2);font-weight:600}
+.prog{margin-top:26px}
+.prog h3{font-size:19px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--g)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;background:var(--bg)}
+.card:hover{border-color:var(--g)}
+.card .ph{aspect-ratio:16/9;background:var(--g2);display:grid;place-items:center;color:var(--mute);font-size:13px}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:12px}
+.card .c{font-size:12px;color:var(--mute)}
+.card .n{font-weight:600;margin:2px 0 8px;line-height:1.3}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--g2);white-space:nowrap}
+.tag.l{background:#dcefd2;color:#1d4d12}.tag.h{background:#fdf0c8;color:#6b4a00}.tag.a{background:#e8eaed;color:#3c4043}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px 24px;font-size:15px;margin-bottom:8px}
+.ficha div span{display:block;font-size:13px;color:var(--mute)}
+.cls{margin-top:28px}
+.cls h3{font-size:20px;display:flex;gap:10px;align-items:center}
+.cls .note{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.act{border-left:4px solid var(--g);padding:4px 0 4px 16px;margin:16px 0}
+.act.h{border-color:#d4a017}.act.a{border-color:#9aa0a6}
+.act p{margin:0 0 6px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 4px}
+.gal figure{margin:0;flex:0 0 auto;width:min(260px,70vw);scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--g2);display:block}
+.gal figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.docs{font-size:14px;margin:6px 0 0;padding-left:18px}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+.search{width:100%;max-width:520px;font:16px Inter;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.res a{display:block;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="nav"><b><a href="#inicio" style="text-decoration:none">Plan de Desarrollo 2024-2027</a></b><a href="#inicio">Líneas estratégicas</a><a href="#buscar">Buscar indicador</a><a href="#metodo">Cómo leer</a></div>
+  <div class="warn"><strong>Versión preliminar.</strong> La información está en revisión por parte de los secretarios y líderes de proceso, con base en los hallazgos presentados. Puede cambiar.</div>
+  <div id="head"><p style="margin-top:20px">Cargando datos…</p></div>
+</div></header>
+<main class="band"><div class="wrap" id="main"></div></main>
+<footer class="band"><div class="wrap">Alcaldía Municipal de San Pedro de Urabá · Secretaría de Planeación e Infraestructura. Fuente: Informe de cumplimiento del Plan de Desarrollo «San Pedro de Urabá Grande y Sostenible 2024-2027», corte 30 de septiembre de 2026, y publicaciones de la página oficial de Facebook de la Alcaldía.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>v==null?'–':v.toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const mil=v=>'$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:0})+' M';
+const bil=v=>v>=1e9?'$'+(v/1e9).toLocaleString('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil M':mil(v);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const LV={'Crítico':'--c1','Medio':'--c2','Satisfactorio':'--c3','Sobresaliente':'--c4'};
+const lvl=n=>`<span class="lvl" style="background:var(${LV[n]||'--mute'})">${esc(n)}</span>`;
+const CL={'Logro':['l','Logros','Evidencia que demuestra directamente la entrega del producto.'],'Homologado':['h','Homologados','Producto o acción equivalente que se homologa al indicador.'],'Acción relacionada':['a','Acciones relacionadas','Gestión relacionada que no se cuenta como cumplimiento del indicador; se deja para no perder lo gestionado.'],'Sin clasificar':['a','Otras actividades','']};
+let D;
+const bar=x=>`<div class="bar"><span style="width:${x.a26}%;background:var(${LV[x.nivel]||'--g'})"></span><span class="y25" style="width:${x.a25}%"></span><span class="y24" style="width:${x.a24}%"></span>${[40,60,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct"><span>2024: ${pct(x.a24)} · 2025: ${pct(x.a25)}</span><span>A sep-2026 <b>${pct(x.a26)}</b></span></div>`;
+const money=f=>`<div class="money"><span>Presupuesto final</span><b>${bil(sum(f.pf))}</b><span>Obligado</span><b>${bil(sum(f.ob))}</b><span>Pagado</span><b>${bil(sum(f.pag||[0]))}</b></div>`;
+const scale=`<div class="scale">${Object.entries({'Crítico':'0–39 %','Medio':'40–59 %','Satisfactorio':'60–79 %','Sobresaliente':'80–100 %'}).map(([k,v])=>`<span><i style="background:var(${LV[k]})"></i>${k} ${v}</span>`).join('')}<span><i style="background:var(--g3)"></i>tono claro: avance a 2024 y 2025</span></div>`;
+const finTable=f=>`<div class="scroll"><table><thead><tr><th>Concepto</th><th>2024</th><th>2025</th><th>2026 (a sep.)</th><th>Total</th></tr></thead><tbody>${[['Presupuesto final','pf'],['Disponibilidades','disp'],['Obligaciones','ob'],['Pagos','pag']].map(([l,k])=>`<tr><td>${l}</td>${(f[k]||[0,0,0]).map(v=>`<td>${mil(v)}</td>`).join('')}<td><b>${mil(sum(f[k]||[0]))}</b></td></tr>`).join('')}</tbody></table></div>`;
+const cnt=i=>{const c={l:0,h:0,a:0,f:0};i.act.forEach(a=>{c[(CL[a.clase]||CL['Sin clasificar'])[0]]++;a.fotos.forEach(f=>c.f+=f.img.length)});return c};
+const thumb=i=>{for(const a of i.act)if(a.clase!=='Acción relacionada')for(const f of a.fotos)if(f.img.length)return f.img[0];return null};
+function head(h){$('#head').innerHTML=h}
+function home(){
+ const t=D.total, F={pf:[0,0,0],ob:[0,0,0],pag:[0,0,0]};
+ D.est.forEach(e=>['pf','ob','pag'].forEach(k=>e.fin[k].forEach((v,y)=>F[k][y]+=v)));
+ const fotos=D.ind.reduce((s,i)=>s+cnt(i).f,0);
+ head(`<div class="hero"><div><h1>El Plan de Desarrollo avanza al ${pct(t.a26)} a septiembre de 2026</h1><p>Seguimiento al Plan «San Pedro de Urabá Grande y Sostenible 2024-2027»: ${t.ind} indicadores de producto en 4 líneas estratégicas y 14 sectores. Nivel de desempeño: ${esc(t.nivel)}.</p></div>
+ <div class="kpis"><div class="kpi"><div class="v">${pct(t.a26)}</div><div class="l">Avance acumulado</div></div><div class="kpi"><div class="v">${bil(sum(F.ob))}</div><div class="l">Obligado 2024-2026</div></div><div class="kpi"><div class="v">${bil(sum(F.pag))}</div><div class="l">Pagado 2024-2026</div></div><div class="kpi"><div class="v">${fotos.toLocaleString('es-CO')}</div><div class="l">Fotos de evidencia</div></div></div></div>`);
+ $('#main').innerHTML=`<h2>Avance y finanzas por línea estratégica</h2><p class="lead">Cada barra muestra el avance acumulado de la línea; los tonos claros indican hasta dónde se había llegado en 2024 y 2025. Haga clic en una línea para ver sus sectores.</p>${scale}<div class="rows">${D.est.map(e=>`<a class="row" href="#e-${e.id}"><div><div class="t">${esc(e.nombre)}</div><div class="s">${e.ind} indicadores · ${e.sectores.length} sectores · ${lvl(e.nivel)}</div></div><div>${bar(e)}</div>${money(e.fin)}</a>`).join('')}</div>`;
+}
+function est(id){
+ const e=D.est.find(x=>x.id===id); if(!e)return home();
+ head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Inicio</a> › Línea estratégica</div><h1>${esc(e.nombre)}</h1><p>${e.ind} indicadores en ${e.sectores.length} sectores. Avance acumulado ${pct(e.a26)} (${esc(e.nivel)}).</p></div><div class="kpis"><div class="kpi"><div class="v">${pct(e.a26)}</div><div class="l">Avance a sep-2026</div></div><div class="kpi"><div class="v">${bil(sum(e.fin.ob))}</div><div class="l">Obligado 2024-2026</div></div><div class="kpi"><div class="v">${bil(sum(e.fin.pag))}</div><div class="l">Pagado 2024-2026</div></div></div></div>`);
+ const ss=D.sec.filter(s=>s.est===D.est.indexOf(e));
+ $('#main').innerHTML=`<h2>Sectores de la línea</h2><p class="lead">Avance acumulado y recursos de cada sector. Haga clic para ver sus indicadores y evidencias.</p>${scale}<div class="rows">${ss.map(s=>`<a class="row" href="#s-${s.id}"><div><div class="t">${esc(s.nombre)}</div><div class="s">${s.ind} indicadores · ${lvl(s.nivel)}</div></div><div>${bar(s)}</div>${s.fin?money(s.fin):''}</a>`).join('')}</div><div class="prog"><h3>Recursos de la línea por vigencia</h3>${finTable(e.fin)}</div>`;
+}
+function sec(id){
+ const s=D.sec.find(x=>x.id===id); if(!s)return home(); const e=D.est[s.est];
+ head(`<div class="hero"><div><div class="crumbs"><a href="#inicio">Inicio</a> › <a href="#e-${e.id}">${esc(e.nombre)}</a> › Sector</div><h1>${esc(s.nombre)}</h1><p>${s.ind} indicadores de producto. Avance acumulado ${pct(s.a26)} (${esc(s.nivel)}).</p></div><div><div class="kpis"><div class="kpi"><div class="v">${pct(s.a26)}</div><div class="l">Avance a sep-2026</div></div><div class="kpi"><div class="v">${bil(sum(s.fin.ob))}</div><div class="l">Obligado 2024-2026</div></div></div><div class="onband" style="margin-top:12px">${bar(s)}</div></div></div>`);
+ const ii=D.ind.filter(i=>i.sec===id), progs=[...new Set(ii.map(i=>i.programa))];
+ $('#main').innerHTML=`<h2>Recursos del sector</h2>${finTable(s.fin)}<h2 style="margin-top:34px">Indicadores de producto y evidencias</h2><p class="lead">Para cada indicador se presentan las actividades realizadas y sus evidencias. Verde: logros; amarillo: homologados; gris: acciones relacionadas, que no cuentan como cumplimiento.</p>${progs.map(p=>`<div class="prog"><h3>${esc(p)}</h3><div class="cards">${ii.filter(i=>i.programa===p).map(card).join('')}</div></div>`).join('')}`;
+}
+function card(i){const c=cnt(i),t=thumb(i);return `<a class="card" href="#i-${i.n}"><div class="ph">${t?`<img loading="lazy" src="${esc(t)}" alt="">`:'Sin fotografía'}</div><div class="b"><div class="c">N.º ${i.n} · ${esc(i.cod)}</div><div class="n">${esc(i.nombre)}</div><div class="tags">${c.l?`<span class="tag l">${c.l} logro${c.l>1?'s':''}</span>`:''}${c.h?`<span class="tag h">${c.h} homologado${c.h>1?'s':''}</span>`:''}${c.a?`<span class="tag a">${c.a} acción rel.</span>`:''}${c.f?`<span class="tag">${c.f} fotos</span>`:''}${!i.act.length?'<span class="tag a">Sin evidencias</span>':''}</div></div></a>`}
+function ind(n){
+ const i=D.ind.find(x=>x.n==n); if(!i)return home(); const s=D.sec.find(x=>x.id===i.sec), e=D.est[s.est];
+ head(`<div class="crumbs" style="margin-top:20px"><a href="#inicio">Inicio</a> › <a href="#e-${e.id}">${esc(e.nombre)}</a> › <a href="#s-${s.id}">${esc(s.nombre)}</a></div><h1 style="font-size:clamp(26px,3.6vw,40px);font-weight:600;max-width:30ch">${esc(i.nombre)}</h1><p style="opacity:.9">Indicador N.º ${i.n} · código ${esc(i.cod)} · ${esc(i.programa)}</p>`);
+ const order=['Logro','Homologado','Acción relacionada','Sin clasificar'];
+ const seen=new Set();const body=order.map(k=>{const aa=i.act.filter(a=>a.clase===k);if(!aa.length)return'';const[c,t,note]=CL[k];
+  return `<section class="cls"><h3><span class="tag ${c}" style="font-size:13px">${aa.length}</span>${t}</h3>${note?`<p class="note">${note}</p>`:''}${aa.map(a=>`<div class="act ${c}">${a.textos.map(x=>`<p>${esc(x)}</p>`).join('')}${a.fotos.some(f=>f.img.length)?`<div class="gal">${a.fotos.flatMap(f=>f.img.filter(im=>!seen.has(im)&&seen.add(im)).map(im=>`<figure><a href="${esc(f.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(im)}" alt="Evidencia fotográfica ${esc(f.fecha)}"></a><figcaption>${esc(f.fecha)} · Facebook</figcaption></figure>`)).join('')}</div>`:''}${a.fotos.filter(f=>!f.img.length).length?`<ul class="docs">${a.fotos.filter(f=>!f.img.length).map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">Publicación del ${esc(f.fecha)}</a> (video o sin foto)</li>`).join('')}</ul>`:''}${a.docs.length||a.otros.length?`<ul class="docs">${a.docs.map(d=>`<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.desc||'Documento')}</a></li>`).join('')}${a.otros.map(o=>`<li>${esc(o)} (sin enlace)</li>`).join('')}</ul>`:''}</div>`).join('')}</section>`}).join('');
+ $('#main').innerHTML=`<div class="ficha"><div><span>Producto</span>${esc(i.producto)}</div><div><span>Meta</span>${esc(i.meta)}</div><div><span>Unidad de medida</span>${esc(i.unidad)}</div><div><span>Responsable</span>${esc(i.responsable)}</div></div>${body||'<p class="empty">Este indicador aún no tiene actividades ni evidencias registradas.</p>'}`;
+}
+function buscar(){
+ head(`<h1 style="margin-top:20px;font-size:36px">Buscar indicador</h1>`);
+ $('#main').innerHTML=`<input id="q" class="search" placeholder="Nombre, código o responsable" autocomplete="off"><div class="res" id="res"></div>`;
+ const q=$('#q');q.oninput=()=>{const v=q.value.trim().toLowerCase();$('#res').innerHTML=v.length<2?'':D.ind.filter(i=>(i.nombre+' '+i.cod+' '+i.responsable).toLowerCase().includes(v)).slice(0,60).map(i=>`<a href="#i-${i.n}">N.º ${i.n} · ${esc(i.nombre)} <span style="color:var(--mute)">(${esc(i.cod)})</span></a>`).join('')||'<p>Sin resultados.</p>'};q.focus();
+}
+function metodo(){
+ head(`<h1 style="margin-top:20px;font-size:36px">Cómo leer este sitio</h1>`);
+ $('#main').innerHTML=`<div style="max-width:70ch"><p>El avance de líneas estratégicas y sectores es el promedio simple del avance acumulado de sus indicadores, con corte al ${esc(D.corte)}, según el informe de cumplimiento del Plan. Las cifras financieras corresponden al presupuesto final, disponibilidades, obligaciones y pagos de cada vigencia.</p><p>En los indicadores no se muestra porcentaje: se muestran las actividades realizadas y sus evidencias, clasificadas así:</p>${Object.values(CL).slice(0,3).map(([c,t,n])=>`<p><span class="tag ${c}">${t}</span> ${n}</p>`).join('')}${scale}<p>Las fotografías provienen de las publicaciones de la página oficial de Facebook de la Alcaldía; al hacer clic en una foto se abre la publicación original.</p></div>`;
+}
+function route(){const h=location.hash.slice(1)||'inicio';const[k,v]=[h.slice(0,2),h.slice(2)];
+ if(h==='buscar')buscar();else if(h==='metodo')metodo();else if(k==='e-')est(v);else if(k==='s-')sec(v);else if(k==='i-')ind(v);else home();scrollTo(0,0)}
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;route();addEventListener('hashchange',route)}).catch(()=>head('<p>No se pudieron cargar los datos.</p>'));
+}
+</script>
+</body>
+</html>
