@@ -20,7 +20,7 @@ for cod,r in rows('A.6',4,60):
 print('programas actualizados',len(seen),'de',len(progs))
 # A.22 por indicador: regalías y recursos que no ingresan
 ws=wb['A.22']; I=lambda c:C(c)-1
-for p in progs.values(): p['reg']=dict(pf=[0.0]*3,comp=[0.0]*3); p['ni']=[0.0]*4
+for p in progs.values(): p['reg']=dict(pf=[0.0]*3,comp=[0.0]*3); p['ni']=[0.0]*4; p['ant']=[0.0]*3
 avg={}
 for i,r in enumerate(ws.iter_rows(min_row=3,max_row=307,values_only=True),3):
     if r[I('O')] in (None,''): continue
@@ -29,6 +29,8 @@ for i,r in enumerate(ws.iter_rows(min_row=3,max_row=307,values_only=True),3):
         p=progs[cod]
         p['reg']['pf'][0]+=f(r[I('JY')]); p['reg']['comp'][0]+=f(r[I('JZ')])
         p['reg']['pf'][2]+=f(r[I('JN')]); p['reg']['comp'][2]+=f(r[I('JO')])
+        p['reg']['pf'][1]+=f(r[I('KC')]); p['reg']['comp'][1]+=f(r[I('KD')])
+        for k,c in enumerate(['KG','KH','KI']): p['ant'][k]+=f(r[I(c)])
         for k,c in enumerate(['JR','JS','JT','JU']): p['ni'][k]+=f(r[I(c)])
     if i<=284:  # mismo rango de las fórmulas de A.2 y A.3
         avg.setdefault(('sec',str(r[I('D')]).split('.')[0]),[]).append(r); avg.setdefault(('est',str(r[I('C')]).strip()[:12]),[]).append(r); avg.setdefault(('tot',''),[]).append(r)
@@ -41,11 +43,12 @@ def agg(ps):
     F['ni']=[sum(p['ni'][y] for p in ps) for y in range(4)]
     return F
 for p in progs.values():
-    p['fin']['reg']=p.pop('reg'); p['fin']['ni']=p.pop('ni')
+    p['fin']['reg']=p.pop('reg'); p['fin']['ni']=p.pop('ni'); p['fin']['ant']=p.pop('ant')
 def agg2(ps):
     F={k:[sum(p['fin'][k][y] for p in ps) for y in range(3)] for k in ('pf','comp','ob','pag')}
     F['reg']={k:[sum(p['fin']['reg'][k][y] for p in ps) for y in range(3)] for k in ('pf','comp')}
     F['ni']=[sum(p['fin']['ni'][y] for p in ps) for y in range(4)]
+    F['ant']=[sum(p['fin']['ant'][y] for p in ps) for y in range(3)]
     return F
 for s in site['sec']:
     rs=[x for c in [c.strip().lstrip('0') for c in str(s['cod']).split(',')] for x in avg.get(('sec',c),[])]; s['a24']=av(rs,'Z'); s['a25']=av(rs,'AA'); s['a26']=av(rs,'AB')
