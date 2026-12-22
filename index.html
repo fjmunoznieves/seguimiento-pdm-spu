@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seguimiento PDM San Pedro</title>
-<meta name="claude:search" content="Sitio de seguimiento al Plan de Desarrollo Municipal 2024-2027 de San Pedro de Urabá. Navega del plan a líneas estratégicas, sectores, programas y metas, con avance físico y financiero en cada nivel, y para cada meta las actividades realizadas con fotos de evidencia. Tablero verde y blanco con barras animadas, filtros, buscador y visor de fotos, similar a un informe de rendición de cuentas.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0d3f6e" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14532d" media="(prefers-color-scheme: dark)">
@@ -14,12 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: informe público de rendición de cuentas
-   IDEA el tablero de un informe de gestión municipal con el verde institucional, recorrido Plan → línea → sector → programa → meta
-   PICTURE barras escalonadas de avance físico/financiero y un mapa de mosaicos de los 14 sectores coloreado por desempeño
-   COLOUR blanco, tinta verde-negra, verde institucional dominante, verde claro de apoyo, escala roja-ámbar-verde para desempeño
-   TYPE Outfit 600 títulos + Inter texto
-   LAYOUT banda verde con hallazgo y cifras; conmutador físico/financiero; filas a todo el ancho; en teléfono se apila */
+
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1610);--y24:light-dark(#b8dccd,#2c6a5e);--y25:light-dark(#6fb37a,#4f9d5a);--y26:light-dark(#2e6b24,#a6e27c);--card:light-dark(#ffffff,#18261b);--ink:light-dark(#13241a,#e6efe7);--mute:light-dark(#4f6455,#9db3a2);
 --g:light-dark(#375623,#7fbf5e);--g2:light-dark(#e2efda,#1c2b1f);--g3:light-dark(#c7dfb8,#2b4330);--line:light-dark(#d5e2cf,#2a3a2d);
@@ -325,7 +318,7 @@ function bar(x){
  const n=nivel(x.a26);return `<div class="bar"><span data-w="${x.a26}" style="background:${sc(x.a26)}"></span><span class="y25" data-w="${x.a25}" style="background:${sc(x.a25)}"></span><span class="y24" data-w="${x.a24}" style="background:${sc(x.a24)}"></span>${[40,60,80].map(t=>`<i class="tick" style="left:${t}%"></i>`).join('')}</div><div class="pct3"><span><i class="sw o24" style="background:${sc(x.a24)}"></i>2024 <b>${pct(x.a24)}</b></span><span><i class="sw o25" style="background:${sc(x.a25)}"></i>2025 <b>${pct(x.a25)}</b></span><span><i class="sw" style="background:${sc(x.a26)}"></i>2026 <b>${pct(x.a26)}</b></span></div>`}
 const money=f=>`<div class="money"><span>Presupuesto</span><b>${bil(sum(f.pf))}</b><span>Comprometido</span><b>${bil(sum(f.comp))}</b><span>Obligado</span><b>${bil(sum(f.ob))}</b></div>`;
 const toggle=()=>`<div class="seg ${MODE==='fin'?'fin':''}" role="group" aria-label="Tipo de avance"><button data-m="fis" class="${MODE==='fis'?'on':''}">Avance físico</button><button data-m="fin" class="${MODE==='fin'?'on':''}">Avance financiero</button></div>`;
-const scale=()=>MODE==='fin'?`<p class="lead" style="margin:0">Avance financiero: recursos comprometidos frente al presupuesto programado 2024-2026, como lo calcula la matriz.</p>`:`<div class="chips">${Object.keys(LV).map(k=>`<button class="chip ${FILT===k?'on':''}" data-f="${k}"><i style="background:var(${LV[k]})"></i>${k}: ${RG[k]}</button>`).join('')}</div>`;
+const scale=()=>MODE==='fin'?`<p class="lead" style="margin:0">Avance financiero: recursos comprometidos frente al presupuesto programado 2024-2026.</p>`:`<div class="chips">${Object.keys(LV).map(k=>`<button class="chip ${FILT===k?'on':''}" data-f="${k}"><i style="background:var(${LV[k]})"></i>${k}: ${RG[k]}</button>`).join('')}</div>`;
 const finTable=f=>`<div class="scroll"><table><thead><tr><th>Concepto</th><th>2024</th><th>2025</th><th>2026 (al 18 dic.)</th><th>Total</th></tr></thead><tbody>${[['Presupuesto programado','pf'],['Compromisos','comp'],['Obligaciones','ob'],['Pagos','pag']].map(([l,k])=>`<tr><td>${l}</td>${f[k].map(v=>`<td>${mil(v)}</td>`).join('')}<td><b>${mil(sum(f[k]))}</b></td></tr>`).join('')}<tr><td>Avance financiero</td>${[0,1,2].map(y=>`<td>${pct(finYr(f,y))}</td>`).join('')}<td><b>${pct(finPct(f))}</b></td></tr></tbody></table></div>`;
 function togO(k,b){const P=document.getElementById('opanel'),on=b.classList.contains('on');document.querySelectorAll('.okb').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded','false');x.querySelector('.okv').textContent='Ver listado ▾'});if(on){P.hidden=true;return}
 const L=(D.otras||{})[k]||[],T={reg:'Regalías del municipio (comprometido)',rni:'Regalías que no ingresan a las arcas del municipio (OCAD Paz)',ni:'Recursos que no ingresan a las arcas del municipio'}[k];
@@ -393,7 +386,7 @@ function ind(n){
  $('#acts').onclick=ev=>{const b=ev.target.closest('[data-lb]');if(b)openLB(+b.dataset.lb)};fillGals();
 }
 
-/* Galerías: una fila completa de fotos según el ancho disponible (PC, tableta o celular) */
+
 function fillGals(){document.querySelectorAll('.gal[data-n]').forEach(g=>{const n=+g.dataset.n,b=+g.dataset.base,w=g.clientWidth||600;const cols=Math.max(2,Math.min(8,Math.floor((w+8)/170)));const rows=w<600?2:1;const show=Math.min(n,cols*rows);g.style.setProperty('--gc',Math.min(cols,Math.max(show,cols)));
  g.innerHTML=Array.from({length:show},(_,k)=>{const im=LBI[b+k];return `<button data-lb="${b+k}" aria-label="Ver foto"><img loading="lazy" src="${esc(im.src)}" alt="Evidencia ${esc(im.fecha)}">${k===show-1&&n>show?`<span class="more">+${n-show}</span>`:''}</button>`}).join('')})}
 let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(fillGals,150)});
@@ -406,27 +399,27 @@ function openLB(k){const lb=$('#lb');lb.innerHTML=`<div class="ctl"><span id="lb
 function closeLB(){$('#lb').hidden=true;$('#lb').innerHTML='';document.onkeydown=null}
 function metodo(){
  head(`<h1 style="margin-top:18px;font-size:36px">Cómo leer este sitio</h1>`);
- $('#main').innerHTML=`<div style="max-width:72ch"><p>El sitio sigue la estructura de la matriz de seguimiento: <b>Plan → líneas estratégicas → sectores → programas → metas</b>, con corte al ${esc(D.corte)}.</p><p><b>Avance físico.</b> Promedio del avance acumulado de las metas de cada nivel. Los colores corresponden al nivel de desempeño de la eficacia cuatrienal: <b>Sobresaliente</b> 80 % – 100 %, <b>Satisfactorio</b> 60 % – 79 %, <b>Medio</b> 40 % – 59 % y <b>Crítico</b> 0 % – 39 %. En las barras, cada tramo toma el color del avance acumulado en ese año (2024, 2025 y 2026 con corte al 18 de diciembre).</p><p><b>Avance financiero.</b> Recursos comprometidos frente al presupuesto programado, como lo calcula la matriz (Avance programación vs. apropiación). También se muestran obligaciones y pagos.</p><p><b>Metas.</b> Los avances de todos los niveles se calculan con las ${D.total.nt} metas del Plan. Para facilitar la consulta, el sitio solo muestra las metas que tienen actividades registradas en el informe de cumplimiento, sin porcentaje. Cada actividad se marca como <span class="tag l">Logro</span>, <span class="tag h">Homologado</span> o <span class="tag a">Acción relacionada</span>.</p><p>Las fotos provienen de las publicaciones de la página oficial de Facebook de la Alcaldía. Haga clic en una foto para verla en grande y pasar a las siguientes; desde ahí puede abrir la publicación original.</p></div>`;
+ $('#main').innerHTML=`<div style="max-width:72ch"><p>El sitio sigue la estructura de la matriz de seguimiento: <b>Plan → líneas estratégicas → sectores → programas → metas</b>, con corte al ${esc(D.corte)}.</p><p><b>Avance físico.</b> Promedio del avance acumulado de las metas de cada nivel. Los colores corresponden al nivel de desempeño de la eficacia cuatrienal: <b>Sobresaliente</b> 80 % – 100 %, <b>Satisfactorio</b> 60 % – 79 %, <b>Medio</b> 40 % – 59 % y <b>Crítico</b> 0 % – 39 %. En las barras, cada tramo toma el color del avance acumulado en ese año (2024, 2025 y 2026 con corte al 18 de diciembre).</p><p><b>Avance financiero.</b> Recursos comprometidos frente al presupuesto programado. También se muestran obligaciones y pagos.</p><p><b>Metas.</b> Los avances de todos los niveles se calculan con las ${D.total.nt} metas del Plan. Para facilitar la consulta, el sitio solo muestra las metas que tienen actividades registradas en el informe de cumplimiento, sin porcentaje. Cada actividad se marca como <span class="tag l">Logro</span>, <span class="tag h">Homologado</span> o <span class="tag a">Acción relacionada</span>.</p><p>Las fotos provienen de las publicaciones de la página oficial de Facebook de la Alcaldía. Haga clic en una foto para verla en grande y pasar a las siguientes; desde ahí puede abrir la publicación original.</p></div>`;
 }
 
-/* Efecto de escritura (inspirado en Typed.js) */
+
 let TY=0;
 function typeLoop(el,list){const id=++TY;let i=0,j=0,del=false;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(red){el.textContent=list[0];return}
  const tick=()=>{if(id!==TY||!el.isConnected)return;const w=list[i];j+=del?-1:1;el.textContent=w.slice(0,j);
   let t=del?35:70;if(!del&&j===w.length){del=true;t=1600}else if(del&&j===0){del=false;i=(i+1)%list.length;t=300}setTimeout(tick,t)};tick()}
 
-/* Dos líneas encadenadas: sector y luego un programa aleatorio de ese sector */
+
 function typePair(e1,e2,pairs){const id=++TY;let i=0;const c1=$('#c1'),c2=$('#c2');const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(red){e1.textContent=pairs[0][0];e2.textContent=pairs[0][1];return}
  const type=(el,txt,cb)=>{let j=0;const st=()=>{if(id!==TY||!el.isConnected)return;el.textContent=txt.slice(0,++j);j<txt.length?setTimeout(st,55):cb()};st()};
  const erase=(el,cb)=>{const st=()=>{if(id!==TY||!el.isConnected)return;el.textContent=el.textContent.slice(0,-1);el.textContent?setTimeout(st,22):cb()};st()};
  const cyc=()=>{if(id!==TY)return;const [a,b]=pairs[i];if(c1)c1.hidden=false;if(c2)c2.hidden=true;
   type(e1,a,()=>{if(c1)c1.hidden=true;if(c2)c2.hidden=false;setTimeout(()=>type(e2,b,()=>setTimeout(()=>erase(e2,()=>{if(c2)c2.hidden=true;if(c1)c1.hidden=false;erase(e1,()=>{i=(i+1)%pairs.length;setTimeout(cyc,300)})}),2200)),250)})};cyc()}
-/* Selectbox personalizado */
+
 function cselect(id,label,opts,val,onch){return {html:`<div class="cs" id="${id}"><button type="button" aria-haspopup="listbox"><small>${esc(label)}</small><span>${esc((opts.find(o=>o[0]===val)||opts[0])[1])}</span></button><ul role="listbox" hidden>${opts.map(o=>`<li role="option" data-v="${esc(o[0])}" class="${o[0]===val?'on':''}">${esc(o[1])}</li>`).join('')}</ul></div>`,bind(){const r=$('#'+id),b=r.querySelector('button'),u=r.querySelector('ul');b.onclick=e=>{e.stopPropagation();const o=u.hidden;document.querySelectorAll('.cs').forEach(x=>{x.classList.remove('open');x.querySelector('ul').hidden=true});u.hidden=!o;r.classList.toggle('open',o)};u.onclick=e=>{const li=e.target.closest('li');if(!li)return;u.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));b.querySelector('span').textContent=li.textContent;u.hidden=true;r.classList.remove('open');onch(li.dataset.v)}}}}
 document.addEventListener('click',e=>{if(!e.target.closest('.cs'))document.querySelectorAll('.cs').forEach(x=>{x.classList.remove('open');x.querySelector('ul').hidden=true})});
-/* Buscador de metas con filtros (como el buscador de autos) */
+
 let F={est:'',sec:'',resp:'',tipo:'',fotos:'',txt:''};
 try{Object.assign(F,JSON.parse(localStorage.getItem('pdm-filtros')||'{}'))}catch(e){}
 function explorar(){
@@ -455,7 +448,7 @@ function explorar(){
   $('#fres').innerHTML=r.slice(0,120).map(card).join('')+(r.length>120?`<p class="count">Se muestran 120. Ajuste los filtros para ver otras.</p>`:'')||'<p class="empty">Ninguna meta cumple estos filtros.</p>';watchCards()}
  draw();
 }
-/* Menú lateral con la estructura del Plan (como el menú de YouTube) */
+
 function buildSide(){const h=location.hash.slice(1);
  $('#side').innerHTML=`<h3>Estructura del Plan <button id="sclose" aria-label="Cerrar menú">✕</button></h3><a href="#inicio">Plan de Desarrollo <b>${pct(D.total.a26)}</b></a><a href="#metas">Explorar metas</a><a href="#metodo">Cómo leer</a>${D.est.map(e=>`<details ${h==='e-'+e.id||e.sectores.some(x=>h==='s-'+x||D.sec.find(s=>s.id===x).progs.some(c=>h==='p-'+c))?'open':''}><summary>${esc(e.nombre)}</summary><a href="#e-${e.id}">Ver línea <b>${pct(e.a26)}</b></a>${e.sectores.map(sid=>{const s=sOf(sid);return `<details ${h==='s-'+sid||s.progs.some(c=>h==='p-'+c)?'open':''}><summary>${esc(s.id)} · ${esc(s.nombre)}</summary><a href="#s-${sid}" class="${h==='s-'+sid?'cur':''}">Ver sector <b>${pct(s.a26)}</b></a>${s.progs.map(c=>{const p=pOf(c);return `<a class="pr ${h==='p-'+c?'cur':''}" href="#p-${c}">${esc(p.p)} · ${esc(p.nombre)} <b>${pct(p.a26)}</b></a>`}).join('')}</details>`}).join('')}</details>`).join('')}`;
  $('#sclose').onclick=closeSide}
@@ -463,13 +456,13 @@ function openSide(){buildSide();$('#side').hidden=false;$('#veil').hidden=false;
 function closeSide(){$('#side').hidden=true;$('#veil').hidden=true;$('#mbtn').setAttribute('aria-expanded','false')}
 $('#mbtn').onclick=()=>$('#side').hidden?openSide():closeSide();$('#veil').onclick=closeSide;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSide()});
-/* Modo oscuro con LocalStorage */
+
 let TH='';try{TH=localStorage.getItem('pdm-tema')||''}catch(e){}
 const applyTheme=()=>{if(TH)document.documentElement.dataset.theme=TH;else delete document.documentElement.dataset.theme};applyTheme();
 $('#tbtn').onclick=()=>{const dark=TH?TH==='dark':matchMedia('(prefers-color-scheme: dark)').matches;TH=dark?'light':'dark';try{localStorage.setItem('pdm-tema',TH)}catch(e){};applyTheme()};
 addEventListener('scroll',()=>$('.sticky').classList.toggle('shadow',scrollY>10),{passive:true});
 
-/* Carrusel automático de fotos en las tarjetas */
+
 const VIS=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VIS.add(e.target):VIS.delete(e.target)),{threshold:.4});
 function watchCards(){VIS.clear();io.disconnect();let sl=0;document.querySelectorAll('.ph[data-pics]').forEach(ph=>{try{const L=JSON.parse(ph.dataset.pics);if(L.length>1){ph.dataset.k=0;ph.dataset.slot=sl++;io.observe(ph);const pre=new Image();pre.src=L[1]}}catch(e){}})}
 let RR=0;
