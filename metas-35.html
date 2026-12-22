@@ -411,7 +411,7 @@ Promise.all([fetch('metas35.json',{cache:'no-cache'}).then(r=>r.json()),fetch('d
  M=d.sort((a,b)=>a.n-b.n);(D.sec||[]).forEach(s=>SEC[s.id]=s);
  const z=M.filter(m=>!(m.acc[2]>0)).length,ce=M.filter(m=>m.ev==='L'||m.ev==='H').length;
  $('#h1').innerHTML=`<em>${M.length}</em> de ${TOTAL} metas están por debajo del 35 % de avance en el cuatrienio`;
- $('#lead').textContent=`Con corte al 18 de diciembre de 2026, ${pct(M.length/TOTAL*100)} de las metas del Plan tienen un avance acumulado inferior al 35 %. Explórelas por línea estratégica, sector, programa y secretaría responsable.`;
+ $('#lead').textContent=`Con corte al 18 de diciembre de 2026, equivalen al ${pct(M.length/TOTAL*100)} de las metas del Plan.`;
  $('#kpis').innerHTML=[[M.length,'Metas por debajo del 35 %'],[z,'Sin avance reportado'],[pct(M.reduce((s,m)=>s+(m.acc[2]||0),0)/M.length),'Avance promedio de estas metas'],[ce,'Con evidencias de logro u homologables']].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
  render()}).catch(()=>{$('#list').innerHTML='<div class="empty">No se pudo cargar la información.</div>'});
 </script>
