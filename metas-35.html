@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metas por debajo del 35 % · Plan de Desarrollo San Pedro de Urabá 2024-2027</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f5,#0e1610);--card:light-dark(#ffffff,#18261b);--ink:light-dark(#13241a,#e6efe7);--mute:light-dark(#4f6455,#9db3a2);
+--line:light-dark(#d5e2cf,#2a3a2d);--g:light-dark(#375623,#7fbf5e);--g2:light-dark(#e2efda,#1c2b1f);
+--b1:light-dark(#0d3f6e,#14532d);--b2:light-dark(#145a8a,#0f4a4f);--b3:light-dark(#1f7a3a,#0c2d55);
+--grad:linear-gradient(110deg,var(--b1) 0%,var(--b2) 45%,var(--b3) 100%);
+--crit:#f4b083;--critink:#7a3410;--y24:light-dark(#b8dccd,#2c6a5e);--y25:light-dark(#6fb37a,#4f9d5a);--y26:light-dark(#2e6b24,#a6e27c);
+--L:light-dark(#d8ecc9,#24452a);--H:light-dark(#fff1c2,#4a3d12);--A:light-dark(#e6e9ef,#2b3340);--N:light-dark(#f7dcdc,#4a2323)}
+html.dark{color-scheme:dark}html.light{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px}
+header{background:var(--grad);color:#f2f8ee;padding:18px 0 26px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:46px;height:46px;border-radius:50%;background:#fff}
+.top .t{flex:1;min-width:220px}.top .t b{display:block;font-family:Outfit,Inter,sans-serif;font-size:17px}.top .t small{opacity:.85}
+.btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:inherit;border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none;font-size:14px}
+.btn:hover{background:rgba(255,255,255,.2)}
+h1{font-family:Outfit,Inter,sans-serif;font-weight:600;font-size:clamp(24px,3.2vw,38px);margin:18px 0 6px}
+.sub{opacity:.9;max-width:900px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px;text-align:center}
+.kpi .v{font-family:Outfit,Inter,sans-serif;font-size:26px;font-weight:600}.kpi .l{font-size:13px;opacity:.88}
+main{padding:22px 0 40px}
+.filters{z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=search]{font:inherit;font-size:14px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+input[type=search]{min-width:220px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.reset{font-size:13px;color:var(--g);background:none;border:0;cursor:pointer;text-decoration:underline;font:inherit}
+.count{font-size:14px;color:var(--mute);margin:14px 0 6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media(min-width:1001px){.filters{position:sticky;top:0}}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:600px){details>summary{flex-wrap:wrap}.sum-t{flex:1 1 calc(100% - 30px)}.lv1>summary{font-size:16px}select{width:100%}.lv2,.lv3{margin:6px}.metas{padding:4px 6px 10px}.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:22px}}
+.side{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.side h3{margin:0 0 10px;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:8px;align-items:center;font-size:13px;padding:4px 6px;border-radius:7px;cursor:pointer}
+.bar:hover,.bar.on{background:var(--g2)}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--crit)}
+.bar span:last-child{text-align:right;font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+details>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary:before{content:"▸";transition:transform .2s;color:var(--mute)}
+details[open]>summary:before{transform:rotate(90deg)}
+.lv1>summary{font-family:Outfit,Inter,sans-serif;font-size:18px;font-weight:600}
+.lv2{margin:8px 12px;background:var(--bg)}.lv2>summary{font-weight:600}
+.lv3{margin:8px 12px;background:var(--card)}.lv3>summary{font-weight:500}
+.sum-t{flex:1}.pill{font-size:12px;border-radius:20px;padding:3px 9px;background:var(--crit);color:var(--critink);font-weight:600;white-space:nowrap}
+.avg{font-size:12px;color:var(--mute);white-space:nowrap}
+.metas{padding:4px 12px 12px;display:grid;gap:10px}
+.meta{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.mh{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.mh b{font-size:15px}.mh .c{font-size:12px;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;border:1px solid var(--line)}
+.ev-L{background:var(--L)}.ev-H{background:var(--H)}.ev-A{background:var(--A)}.ev-N{background:var(--N)}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;position:relative;margin:8px 0 4px}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--crit)}
+.prog em{position:absolute;left:35%;top:-3px;bottom:-3px;border-left:2px dashed var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.txt{font-size:13px;color:var(--mute);margin:8px 0 0}
+.txt strong{color:var(--ink)}
+.more{font-size:13px;color:var(--g);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+a.lnk{font-size:13px;color:var(--g)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+footer{background:var(--grad);color:#f2f8ee;padding:18px 0;text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><img src="icon-192.png" alt="Escudo"><div class="t"><b>Plan de Desarrollo San Pedro de Urabá Grande y Sostenible 2024-2027</b><small>Alcaldía Municipal de San Pedro de Urabá · Seguimiento al Plan</small></div>
+ <a class="btn" href="index.html">← Volver al seguimiento del Plan</a><button class="btn" id="theme" type="button">◐ Tema</button></div>
+ <h1>Metas por debajo del 35 % de avance en el cuatrienio</h1>
+ <p class="sub" id="lead"></p>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+<main><div class="wrap">
+ <div class="filters">
+  <div class="chips" id="chipsE"></div>
+  <select id="fS" aria-label="Sector"></select>
+  <select id="fP" aria-label="Programa"></select>
+  <select id="fR" aria-label="Secretaría responsable"></select>
+  <select id="fV" aria-label="Evidencia"></select>
+  <input type="search" id="q" placeholder="Buscar meta, código o palabra…">
+  <button class="reset" id="reset" type="button">Limpiar filtros</button>
+ </div>
+ <div class="count" id="count"></div>
+ <div class="grid2">
+  <div id="tree"></div>
+  <aside class="side"><h3>Metas por sector</h3><div id="bars"></div><h3 style="margin-top:16px">Por secretaría responsable</h3><div id="barsR"></div></aside>
+ </div>
+</div></main>
+<footer>Never J. Carvajal Miranda · Alcalde Municipal 2024 a 2027 · Fuente: matriz de seguimiento del Plan e informe de metas no alcanzadas, corte al 18 de diciembre de 2026.</footer>
+<script>
+const EV={L:'Evidencia de logro',H:'Evidencia homologable',A:'Solo acciones relacionadas',N:'Sin evidencia encontrada'};
+const P=v=>v==null?'-':(Math.round(v*10)/10).toLocaleString('es-CO')+' %';
+const F=v=>v==null?'-':Number(v).toLocaleString('es-CO');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st={e:'',s:'',p:'',r:'',v:'',q:''};let M=[],TOTAL=283;
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.className=t}catch(e){}
+document.getElementById('theme').onclick=()=>{const h=document.documentElement;const c=h.className==='dark'?'light':h.className==='light'?'dark':(matchMedia('(prefers-color-scheme: dark)').matches?'light':'dark');h.className=c;try{localStorage.setItem('theme',c)}catch(e){}};
+const estShort=e=>e.replace(/^(Estrategia\s*\d+)\.?\s*/,'$1. ');
+function opts(sel,list,label){const cur=sel.value;sel.innerHTML=`<option value="">${label}</option>`+list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');sel.value=list.some(([v])=>v===cur)?cur:''}
+function filt(skip){return M.filter(m=>(skip==='e'||!st.e||m.est===st.e)&&(skip==='s'||!st.s||m.sec===st.s)&&(skip==='p'||!st.p||m.prog===st.p)&&(skip==='r'||!st.r||m.resp===st.r)&&(skip==='v'||!st.v||(m.ev||'N')===st.v)&&(!st.q||(m.nombre+' '+m.cod+' '+m.prod+' '+m.an+' '+m.evid+' '+m.n).toLowerCase().includes(st.q)))}
+const uniq=(arr,k,t)=>[...new Map(arr.map(m=>[m[k],t?t(m):m[k]])).entries()];
+function render(){
+ const L=filt();
+ // chips de línea
+ const ests=[...new Set(M.map(m=>m.est))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+ document.getElementById('chipsE').innerHTML=[['','Todas las líneas'],...ests.map(e=>[e,estShort(e).replace(/^(Estrategia \d+)\..*/,'$1')])].map(([v,t])=>`<button class="chip ${st.e===v?'on':''}" data-e="${esc(v)}" title="${esc(v)}">${esc(t)} (${filt('e').filter(m=>!v||m.est===v).length})</button>`).join('');
+ opts(fS,uniq(filt('s'),'sec',m=>m.sec+' · '+m.secn).sort((a,b)=>+a[0].slice(1)-+b[0].slice(1)),'Todos los sectores');
+ opts(fP,uniq(filt('p'),'prog',m=>m.prog+' ('+m.pcod+')').sort((a,b)=>a[1].localeCompare(b[1])),'Todos los programas');
+ opts(fR,uniq(filt('r'),'resp').sort(),'Todas las secretarías');
+ opts(fV,Object.entries(EV).filter(([k])=>filt('v').some(m=>(m.ev||'N')===k)),'Toda evidencia');
+ document.getElementById('count').textContent=`${L.length} meta${L.length===1?'':'s'} de ${M.length} por debajo del 35 % con los filtros aplicados.`;
+ // árbol línea → sector → programa
+ const avg=a=>a.length?a.reduce((s,m)=>s+(m.acc[2]||0),0)/a.length:0;
+ const g=(a,k)=>{const r=new Map();a.forEach(m=>{if(!r.has(m[k]))r.set(m[k],[]);r.get(m[k]).push(m)});return r};
+ const open=!!(st.e||st.s||st.p||st.r||st.v||st.q)||L.length<=12;
+ let h='';
+ for(const [e,ae] of [...g(L,'est')].sort((a,b)=>a[0].localeCompare(b[0],'es',{numeric:true}))){
+  h+=`<details class="lv1" ${open||ests.length===1?'open':''}><summary><span class="sum-t">${esc(e)}</span><span class="avg">promedio ${P(avg(ae))}</span><span class="pill">${ae.length} meta${ae.length>1?'s':''}</span></summary>`;
+  for(const [s,as] of [...g(ae,'sec')].sort((a,b)=>+a[0].slice(1)-+b[0].slice(1))){
+   h+=`<details class="lv2" ${open?'open':''}><summary><span class="sum-t">${esc(s)} · Sector ${esc(as[0].secn)}</span><span class="avg">promedio ${P(avg(as))}</span><span class="pill">${as.length}</span></summary>`;
+   for(const [p,ap] of g(as,'prog')){
+    h+=`<details class="lv3" ${open?'open':''}><summary><span class="sum-t">Programa ${esc(p)} (${esc(ap[0].pcod)})</span><span class="avg">promedio ${P(avg(ap))}</span><span class="pill">${ap.length}</span></summary><div class="metas">${ap.map(card).join('')}</div></details>`;
+   }
+   h+='</details>';
+  }
+  h+='</details>';
+ }
+ document.getElementById('tree').innerHTML=h||'<div class="empty">No hay metas con estos filtros.</div>';
+ // barras laterales
+ const bars=(id,list,key,lab,onclickKey)=>{const mx=Math.max(1,...list.map(x=>x[1].length));document.getElementById(id).innerHTML=list.map(([k,a])=>`<div class="bar ${st[onclickKey]===k?'on':''}" data-k="${esc(k)}" data-f="${onclickKey}"><span>${esc(lab(k,a))}</span><i style="width:${a.length/mx*100}%"></i><span>${a.length}</span></div>`).join('')};
+ bars('bars',[...g(filt('s'),'sec')].sort((a,b)=>b[1].length-a[1].length),'sec',(k,a)=>k+' '+a[0].secn,'s');
+ bars('barsR',[...g(filt('r'),'resp')].sort((a,b)=>b[1].length-a[1].length),'resp',(k)=>k,'r');
+}
+function card(m){
+ const a=m.acc[2]||0,ev=m.ev||'N';
+ return `<div class="meta"><div class="mh"><b>${m.n}. ${esc(m.nombre)}</b><span class="c">Código ${esc(m.cod)} · ${esc(m.prod)}</span></div>
+ <div class="tags"><span class="tag">Meta del cuatrienio: ${F(m.meta)} · ${esc(m.unidad)}</span><span class="tag">${esc(m.resp)}</span><span class="tag ev-${ev}">${EV[ev]}</span></div>
+ <div class="prog" title="Avance acumulado ${P(a)} (línea punteada: 35 %)"><i style="width:${Math.min(100,a)}%"></i><em></em></div>
+ <div class="scroll"><table><thead><tr><th>Año</th><th>2024</th><th>2025</th><th>2026 (a 18-dic)</th></tr></thead><tbody>
+ <tr><td>Meta física programada</td>${m.prg.map(v=>`<td>${F(v)}</td>`).join('')}</tr>
+ <tr><td>Avance físico reportado</td>${m.rep.map(v=>`<td>${F(v)}</td>`).join('')}</tr>
+ <tr><td>Avance acumulado</td>${m.acc.map(v=>`<td>${P(v)}</td>`).join('')}</tr></tbody></table></div>
+ ${m.an?`<p class="txt"><strong>Análisis:</strong> ${esc(m.an)}</p>`:''}
+ ${m.evid?`<p class="txt"><strong>Evidencias:</strong> <span class="ev" data-full="${esc(m.evid)}">${esc(m.evid.length>220?m.evid.slice(0,220)+'…':m.evid)}</span> ${m.evid.length>220?'<button class="more" type="button">ver más</button>':''}</p>`:''}
+ <p class="txt"><a class="lnk" href="index.html#i-${m.n}" target="_blank" rel="noopener">Ver la ficha completa de la meta en el seguimiento del Plan ↗</a></p></div>`;
+}
+const fS=document.getElementById('fS'),fP=document.getElementById('fP'),fR=document.getElementById('fR'),fV=document.getElementById('fV');
+fS.onchange=()=>{st.s=fS.value;st.p='';render()};fP.onchange=()=>{st.p=fP.value;render()};fR.onchange=()=>{st.r=fR.value;render()};fV.onchange=()=>{st.v=fV.value;render()};
+document.getElementById('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
+document.getElementById('reset').onclick=()=>{Object.keys(st).forEach(k=>st[k]='');document.getElementById('q').value='';render()};
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){st.e=c.dataset.e;st.s='';st.p='';render();return}
+ const b=e.target.closest('.bar');if(b){const f=b.dataset.f;st[f]=st[f]===b.dataset.k?'':b.dataset.k;if(f==='s')st.p='';render();return}
+ const mo=e.target.closest('.more');if(mo){const sp=mo.previousElementSibling;sp.textContent=sp.dataset.full;mo.remove()}});
+fetch('metas35.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{M=d.sort((a,b)=>a.n-b.n);
+ const z=M.filter(m=>!(m.acc[2]>0)).length,avg=M.reduce((s,m)=>s+(m.acc[2]||0),0)/M.length,ce=M.filter(m=>m.ev==='L'||m.ev==='H').length;
+ document.getElementById('lead').textContent=`Al 18 de diciembre de 2026, ${M.length} de los ${TOTAL} indicadores del Plan (${P(M.length/TOTAL*100)}) tienen un avance acumulado inferior al 35 % de la meta del cuatrienio. Explórelos por línea estratégica, sector, programa y secretaría responsable.`;
+ document.getElementById('kpis').innerHTML=[[M.length,'Metas por debajo del 35 %'],[z,'Sin avance reportado'],[P(avg),'Avance promedio de estas metas'],[ce,'Con evidencias de logro u homologables']].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+ render()}).catch(()=>{document.getElementById('tree').innerHTML='<div class="empty">No se pudo cargar la información.</div>'});
+</script>
+</body>
+</html>
