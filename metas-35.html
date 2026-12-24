@@ -140,7 +140,7 @@ h2{font-size:26px;margin-bottom:6px}
 .money span{color:var(--mute)}.money b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:10px 0 30px}
 .tile{display:flex;flex-direction:column;justify-content:space-between;gap:2px;min-height:130px;padding:12px;border-radius:10px;color:#1d2a10;text-decoration:none;transition:transform .15s,opacity .2s}
-.tile:hover{transform:translateY(-2px)}
+.tile{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,opacity .2s}.tile:hover,.tile:focus-visible{transform:scale(1.05);box-shadow:0 8px 20px rgba(0,0,0,.18);position:relative;z-index:1}
 .tile .v{font-family:Outfit,Inter,sans-serif;font-size:28px;font-weight:600}
 .tile .n{font-size:13px;line-height:1.25}
 .tile .tc{font-size:12px;font-weight:600;opacity:.8}
