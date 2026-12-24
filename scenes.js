@@ -191,8 +191,8 @@ window.SCN={S,css:`.scn{position:absolute;inset:0;z-index:0;pointer-events:none;
 .scn .nod{transform-box:fill-box;transform-origin:50% 100%;animation:nd 3s ease-in-out infinite}@keyframes nd{50%{transform:rotate(-12deg)}}
 .scn .bounce{animation:bnc 1.2s ease-in-out infinite}@keyframes bnc{50%{transform:translateY(-3px)}}
 .scn .roll{animation:rl 14s ease-in-out infinite}@keyframes rl{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
-.scn .ronda{animation:rd 6s ease-in-out infinite}@keyframes rd{50%{transform:translateX(16px)}}
-.scn .kid{animation:kj .9s ease-in-out infinite alternate}@keyframes kj{to{transform:translateY(-6px)}}
+.scn .ronda{animation:rd 14s ease-in-out infinite}@keyframes rd{50%{transform:translateX(8px)}}
+.scn .kid{animation:kj 2.6s ease-in-out infinite alternate}@keyframes kj{to{transform:translateY(-2px)}}
 .scn .gift{animation:gft 4s ease-in-out infinite}@keyframes gft{0%,30%{transform:translateX(0)}50%,80%{transform:translateX(14px)}100%{transform:translateX(0)}}
 .scn .dog{animation:dg 12s ease-in-out infinite}@keyframes dg{0%{transform:translateX(330px)}45%{transform:translateX(520px)}50%{transform:translateX(520px) scaleX(-1)}95%{transform:translateX(330px) scaleX(-1)}100%{transform:translateX(330px)}}
 .scn .tw{animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
